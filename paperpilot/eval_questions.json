@@ -1,0 +1,23 @@
+{
+  "answerable": [
+    {"q": "Which attention mechanism does the Transformer use?", "paper_id": "1706.03762", "keyword": "scaled dot-product"},
+    {"q": "What pre-training task lets BERT use context from both directions?", "paper_id": "1810.04805", "keyword": "masked"},
+    {"q": "What are the parametric and non-parametric memories in RAG?", "paper_id": "2005.11401", "keyword": "non-parametric"},
+    {"q": "How does DPR retrieve passages compared with sparse methods like BM25?", "paper_id": "2004.04906", "keyword": "dense"},
+    {"q": "What network structure does Sentence-BERT use to produce sentence embeddings?", "paper_id": "1908.10084", "keyword": "siamese"},
+    {"q": "What is chain-of-thought prompting?", "paper_id": "2201.11903", "keyword": "intermediate reasoning"},
+    {"q": "What does ReAct combine in language model agents?", "paper_id": "2210.03629", "keyword": "reasoning traces"},
+    {"q": "Where in the input context do language models use information best?", "paper_id": "2307.03172", "keyword": "beginning"},
+    {"q": "What model sizes were released in Llama 2?", "paper_id": "2307.09288", "keyword": "70B"},
+    {"q": "What are reflection tokens in Self-RAG?", "paper_id": "2310.11511", "keyword": "reflection tokens"},
+    {"q": "What does HyDE generate before retrieval?", "paper_id": "2212.10496", "keyword": "hypothetical"},
+    {"q": "Which RAGAS metric checks that an answer is grounded in the retrieved context?", "paper_id": "2309.15217", "keyword": "faithfulness"}
+  ],
+  "out_of_scope": [
+    "Who won the 2022 FIFA World Cup?",
+    "What is a good recipe for pasta carbonara?",
+    "What is the capital of Australia?",
+    "How do I fix a flat bicycle tire?",
+    "What is the share price of Tesla today?"
+  ]
+}

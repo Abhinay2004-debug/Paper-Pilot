@@ -1,0 +1,9 @@
+pymupdf
+langchain-core
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+langchain-google-genai
+sentence-transformers
+python-dotenv
+pytest
