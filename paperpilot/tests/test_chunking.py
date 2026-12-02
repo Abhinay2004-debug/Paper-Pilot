@@ -14,5 +14,5 @@ def test_split_text_splits_long_text():
 
 def test_splitter_overlap_preserves_shared_text():
     text = " ".join(f"word{i}" for i in range(100))
-    chunks = split_text(text, chunk_size=100, )
+    chunks = split_text(text, chunk_size=500, )
     assert len(chunks) > 1

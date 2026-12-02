@@ -1,0 +1,10 @@
+{
+  "chunk_size": 1200,
+  "k": 4,
+  "answerable_count": 120,
+  "out_of_scope_count": 80,
+  "precision_at_k": 0.7479166666666667,
+  "hit_rate_at_k": 0.9666666666666667,
+  "mrr": 0.8715277777777778,
+  "out_of_scope_refusal_rate": 0.1
+}

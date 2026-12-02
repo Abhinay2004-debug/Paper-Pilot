@@ -13,7 +13,7 @@ EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
 TOP_K = 4
-MAX_DISTANCE = 0.7
+MAX_DISTANCE = 0.62
 
 PAPERS = {
     "1706.03762": "Attention Is All You Need",
