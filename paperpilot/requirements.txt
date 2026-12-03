@@ -1,6 +1,7 @@
 pymupdf
 langchain-core
 langchain-text-splitters
+chromadb
 langchain-chroma
 langchain-huggingface
 langchain-google-genai

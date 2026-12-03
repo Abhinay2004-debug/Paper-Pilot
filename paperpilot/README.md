@@ -42,7 +42,7 @@ python ingest.py --chunk 800
 python evaluate.py --chunk 800
 ```
 
-Each chunk size has its own Chroma collection. Ingestion rebuilds that collection from scratch.
+Each chunk size has its own Chroma collection. Ingestion rebuilds that collection from scratch. Querying a chunk size whose collection is missing or empty stops with an error that includes the required `python ingest.py --chunk ...` command; it does not return an empty retrieval result or a refusal.
 
 ## Notes
 
