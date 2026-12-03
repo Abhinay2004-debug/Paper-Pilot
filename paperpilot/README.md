@@ -20,7 +20,9 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and set `GEMINI_API_KEY`. The generation code is fixed to `gemini-3.6-flash`. Do not commit `.env` or share your key.
+Edit `.env` and set `GEMINI_API_KEY`. Generation defaults to `gemini-3.5-flash-lite`, which has a much larger free-tier daily quota. Set `PAPERPILOT_MODEL=gemini-3.6-flash` in `.env` when you want higher-quality answer spot checks. Do not commit `.env` or share your key.
+
+Important: Gemini free-tier quota is tracked **per Google Cloud project, per model, per day** — creating another API key in the same project does not increase it. You do not need a new project for normal testing; use Flash-Lite for bulk runs and save full Flash for a few final checks.
 
 Put the PDFs in `data/papers/`. The filenames should use the arXiv IDs, e.g. `1706.03762.pdf`.
 
@@ -29,6 +31,9 @@ python download.py
 python ingest.py
 python ask.py "What is Retrieval-Augmented Generation?"
 python evaluate.py
+
+# Optional: small LLM-backed answer check (retrieval + OOS gate need no LLM)
+python evaluate_answers.py --per-scope 5
 ```
 
 To test another chunk size:

@@ -1,14 +1,19 @@
-"""Gemini generation through LangChain, fixed to gemini-3.6-flash."""
+"""Gemini generation through LangChain.
+
+The model defaults to the low-cost Flash-Lite tier and can be overridden
+with PAPERPILOT_MODEL in the environment or .env file.
+"""
 import os
 from functools import lru_cache
 
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.messages import HumanMessage
+
+import config
 
 load_dotenv()
 
-MODEL_NAME = "gemini-3.6-flash"
+MODEL_NAME = os.getenv("PAPERPILOT_MODEL", config.DEFAULT_GEMINI_MODEL)
 
 
 @lru_cache(maxsize=1)
@@ -25,9 +30,12 @@ def _chat_model():
     )
 
 
-def generate(prompt: str) -> str:
-    """Generate a response using gemini-3.6-flash only."""
-    response = _chat_model().invoke([HumanMessage(content=prompt)])
+def generate(messages) -> str:
+    """Generate a response from LangChain messages or a plain prompt."""
+    if isinstance(messages, str):
+        from langchain_core.messages import HumanMessage
+        messages = [HumanMessage(content=messages)]
+    response = _chat_model().invoke(messages)
 
     content = response.content
     if isinstance(content, str):

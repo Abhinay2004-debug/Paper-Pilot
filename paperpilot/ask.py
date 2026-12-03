@@ -17,23 +17,24 @@ NOT_FOUND = "I couldn't find this in the documents."
 
 PROMPT = ChatPromptTemplate.from_messages([
     ("system",
-     "You are a research assistant. Answer using ONLY the context supplied. "
-     "If the answer is not supported by the context, reply exactly: "
-     "'I couldn't find this in the documents.' "
+     "You are a research assistant. Answer the question using only the "
+     "context supplied. The context may be partial, split across excerpts, "
+     "or worded differently from the question; combine relevant excerpts "
+     "and answer when they contain enough information, even if the answer "
+     "requires inference. Do not use outside knowledge. "
+     "Only if none of the excerpts contain information relevant to the "
+     "question, reply exactly: 'I couldn't find this in the documents.' "
      "Cite sources inline as [Title, p.X]. Be concise."),
     ("human", "Context:\n{context}\n\nQuestion: {question}"),
 ])
 
 
-def build_prompt(question: str, hits: list) -> str:
+def build_messages(question: str, hits: list) -> list:
+    """Build real chat messages while preserving the system instruction."""
     context = "\n\n".join(
         f"[{h['title']}, p.{h['page']}]\n{h['text']}" for h in hits
     )
-    # ChatPromptTemplate is used to format the prompt; llm.py invokes Gemini.
-    messages = PROMPT.format_messages(context=context, question=question)
-    return "\n\n".join(
-        f"{message.type.upper()}:\n{message.content}" for message in messages
-    )
+    return PROMPT.format_messages(context=context, question=question)
 
 
 def answer(question: str, chunk_size: int,
@@ -42,7 +43,7 @@ def answer(question: str, chunk_size: int,
     if not hits or hits[0]["distance"] > config.MAX_DISTANCE:
         return {"answer": NOT_FOUND, "hits": hits}
 
-    return {"answer": generate(build_prompt(question, hits)), "hits": hits}
+    return {"answer": generate(build_messages(question, hits)), "hits": hits}
 
 
 def show(result: dict):

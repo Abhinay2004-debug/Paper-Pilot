@@ -8,6 +8,10 @@ DB_DIR = BASE_DIR / "db"
 # Local Hugging Face embedding model
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
+# Gemini generation model. Override with PAPERPILOT_MODEL in .env.
+# Flash-Lite has a much larger free-tier daily quota than full Flash.
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
 # LangChain RecursiveCharacterTextSplitter measures chunk_size in characters,
 # not words. These defaults are starting points and should be evaluated.
 DEFAULT_CHUNK_SIZE = 1200
