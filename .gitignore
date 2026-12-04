@@ -17,3 +17,9 @@ paperpilot/db/
 
 # Test and evaluation cache
 .pytest_cache/
+
+# Local prompt-comparison outputs (historical committed results stay tracked)
+paperpilot/answer_evaluation_*.jsonl
+paperpilot/baseline_answers.jsonl
+paperpilot/grounded_answers.jsonl
+paperpilot/*_reviewed.jsonl
