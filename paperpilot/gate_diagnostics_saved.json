@@ -1,0 +1,382 @@
+{
+  "provenance": {
+    "mode": "saved_distance_replay_NOT_fresh_retrieval",
+    "input": "/home/user/Paper-Pilot/paperpilot/answer_evaluation.jsonl",
+    "attempts": 20,
+    "unique_ids": 20,
+    "excluded_failed_latest_attempt_ids": [],
+    "warning": "Saved answers do not record embedding/index/prompt versions or the original threshold. Decisions below replay current thresholds, not a newly generated answer. First-per-scope sampling is not representative."
+  },
+  "summary": {
+    "distance_summary": {
+      "in_scope": {
+        "count": 10,
+        "no_hits": 0,
+        "min": 0.20380663871765137,
+        "median": 0.3798927664756775,
+        "max": 0.5331100225448608
+      },
+      "out_of_scope": {
+        "count": 10,
+        "no_hits": 0,
+        "min": 0.3909726142883301,
+        "median": 0.5140053331851959,
+        "max": 0.5703657269477844
+      }
+    },
+    "unsorted_hit_ids": [],
+    "current_threshold": {
+      "threshold": 0.62,
+      "in_scope_count": 10,
+      "in_scope_accepted": 10,
+      "in_scope_false_refusals": 0,
+      "in_scope_acceptance_rate": 1.0,
+      "out_of_scope_count": 10,
+      "out_of_scope_refused": 0,
+      "out_of_scope_false_acceptances": 10,
+      "out_of_scope_refusal_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.3,
+        "in_scope_count": 10,
+        "in_scope_accepted": 2,
+        "in_scope_false_refusals": 8,
+        "in_scope_acceptance_rate": 0.2,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 10,
+        "out_of_scope_false_acceptances": 0,
+        "out_of_scope_refusal_rate": 1.0,
+        "balanced_accuracy": 0.6
+      },
+      {
+        "threshold": 0.35,
+        "in_scope_count": 10,
+        "in_scope_accepted": 3,
+        "in_scope_false_refusals": 7,
+        "in_scope_acceptance_rate": 0.3,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 10,
+        "out_of_scope_false_acceptances": 0,
+        "out_of_scope_refusal_rate": 1.0,
+        "balanced_accuracy": 0.65
+      },
+      {
+        "threshold": 0.4,
+        "in_scope_count": 10,
+        "in_scope_accepted": 5,
+        "in_scope_false_refusals": 5,
+        "in_scope_acceptance_rate": 0.5,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 8,
+        "out_of_scope_false_acceptances": 2,
+        "out_of_scope_refusal_rate": 0.8,
+        "balanced_accuracy": 0.65
+      },
+      {
+        "threshold": 0.45,
+        "in_scope_count": 10,
+        "in_scope_accepted": 7,
+        "in_scope_false_refusals": 3,
+        "in_scope_acceptance_rate": 0.7,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 7,
+        "out_of_scope_false_acceptances": 3,
+        "out_of_scope_refusal_rate": 0.7,
+        "balanced_accuracy": 0.7
+      },
+      {
+        "threshold": 0.5,
+        "in_scope_count": 10,
+        "in_scope_accepted": 8,
+        "in_scope_false_refusals": 2,
+        "in_scope_acceptance_rate": 0.8,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 7,
+        "out_of_scope_false_acceptances": 3,
+        "out_of_scope_refusal_rate": 0.7,
+        "balanced_accuracy": 0.75
+      },
+      {
+        "threshold": 0.55,
+        "in_scope_count": 10,
+        "in_scope_accepted": 10,
+        "in_scope_false_refusals": 0,
+        "in_scope_acceptance_rate": 1.0,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 1,
+        "out_of_scope_false_acceptances": 9,
+        "out_of_scope_refusal_rate": 0.1,
+        "balanced_accuracy": 0.55
+      },
+      {
+        "threshold": 0.6,
+        "in_scope_count": 10,
+        "in_scope_accepted": 10,
+        "in_scope_false_refusals": 0,
+        "in_scope_acceptance_rate": 1.0,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 0,
+        "out_of_scope_false_acceptances": 10,
+        "out_of_scope_refusal_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.62,
+        "in_scope_count": 10,
+        "in_scope_accepted": 10,
+        "in_scope_false_refusals": 0,
+        "in_scope_acceptance_rate": 1.0,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 0,
+        "out_of_scope_false_acceptances": 10,
+        "out_of_scope_refusal_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.7,
+        "in_scope_count": 10,
+        "in_scope_accepted": 10,
+        "in_scope_false_refusals": 0,
+        "in_scope_acceptance_rate": 1.0,
+        "out_of_scope_count": 10,
+        "out_of_scope_refused": 0,
+        "out_of_scope_false_acceptances": 10,
+        "out_of_scope_refusal_rate": 0.0,
+        "balanced_accuracy": 0.5
+      }
+    ],
+    "empirical_acceptance_auc": 0.79,
+    "recorded_exact_refusals": {
+      "in_scope": 0,
+      "out_of_scope": 10
+    },
+    "categories": {
+      "unspecified": 10,
+      "hard_negative": 10
+    }
+  },
+  "records": [
+    {
+      "id": "Q1",
+      "question": "What primary limitation of Recurrent Neural Networks (RNNs) does the Transformer architecture overcome?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.40590906143188477,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q2",
+      "question": "How is Scaled Dot-Product Attention mathematically defined in the Transformer paper?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.4906846284866333,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_001",
+      "question": "What specific float16 mixed-precision training loss scaling factor was used when training the Transformer base model on 8 NVIDIA P100 GPUs?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5455816984176636,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_002",
+      "question": "How does the Transformer paper handle rotary position embeddings (RoPE) when scaling context length beyond 4096 tokens?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5250218510627747,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q3",
+      "question": "What are the specific architectural dimensions used in the Transformer base model (d_{\\text{model}}, N, h, d_k, d_v, d_{ff})?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.5162361860275269,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q4",
+      "question": "Why are sinusoidal positional encodings added to token embeddings in the Transformer?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.5331100225448608,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q5",
+      "question": "How does the decoder's self-attention mechanism differ from the encoder's self-attention mechanism in the Transformer?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.3531215190887451,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q6",
+      "question": "What computational complexity per layer separates self-attention from recurrent and convolutional layers for sequence length n and representation dimension d?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.20380663871765137,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q7",
+      "question": "What learning rate schedule with warmup was introduced for optimizing the Transformer using the Adam optimizer?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.43259352445602417,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q8",
+      "question": "What dataset and tokenization method were used to establish the Transformer's state-of-the-art results in English-to-German machine translation?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.3538764715194702,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q9",
+      "question": "What sub-layer processing structure is applied to the output of every attention and feed-forward sub-layer in the Transformer?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.274005651473999,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "Q10",
+      "question": "How does Multi-Head Attention prevent averaging from inhibiting attention to multiple representation subspaces simultaneously?",
+      "scope": "in_scope",
+      "category": null,
+      "distance": 0.3468080759048462,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": false,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_003",
+      "question": "What was the exact throughput reduction (in tokens/sec) when replacing scaled dot-product attention with FlashAttention-2 in the original Transformer architecture?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5013630986213684,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_004",
+      "question": "What hyperparameter values ($k_1$ and $b$) were chosen for the BM25 sparse retrieval sub-layer in the Transformer decoder?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5270977020263672,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_005",
+      "question": "What was the exact GPU memory overhead (in MB) of the KV-cache during multi-head attention decoding for sequences of 8192 tokens in Vaswani et al.?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.3909726142883301,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_006",
+      "question": "What target learning rate and batch size schedule were used when fine-tuning BERT-Large using Direct Preference Optimization (DPO)?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.4171455502510071,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_007",
+      "question": "How does BERT's Next Sentence Prediction (NSP) loss perform when trained on multi-modal image-text pairs from LAION-5B?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.3992396593093872,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_008",
+      "question": "What is the impact of using 4-bit NormalFloat (NF4) QLoRA quantization on BERT-Base accuracy across GLUE tasks?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5243818759918213,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_009",
+      "question": "What parameter value for chunk size ($B$) and overlap ($O$) was specified in Devlin et al. to handle documents exceeding 512 tokens in SQuAD v1.1?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5703657269477844,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "oos_010",
+      "question": "What was the exact reduction in pre-training wall-clock hours achieved by enabling FlashAttention in BERT's masked multi-head self-attention?",
+      "scope": "out_of_scope",
+      "category": "hard_negative",
+      "distance": 0.5036287903785706,
+      "distances_sorted": true,
+      "recorded_gate_refused": false,
+      "exact_refusal": true,
+      "generation_model": "gemini-3.5-flash-lite"
+    }
+  ]
+}

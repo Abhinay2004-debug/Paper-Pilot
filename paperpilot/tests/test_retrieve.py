@@ -125,3 +125,66 @@ def test_existing_nonempty_collection_is_used_for_retrieval(
     store.similarity_search_with_score.assert_called_once_with(
         "What is RAG?", k=4
     )
+
+
+def test_real_chroma_cosine_distance_is_not_similarity(monkeypatch, tmp_path):
+    """Real Chroma + real LangChain wrapper; fixed vectors, no model downloads.
+
+    This verifies the score convention, not semantic embedding quality or the
+    user's absent persisted index.
+    """
+    from langchain_core.embeddings import Embeddings
+
+    class FixedEmbeddings(Embeddings):
+        vectors = {
+            "same": [1.0, 0.0],
+            "near": [0.8, 0.6],
+            "orthogonal": [0.0, 1.0],
+            "opposite": [-1.0, 0.0],
+        }
+
+        def embed_documents(self, texts):
+            return [self.vectors[text] for text in texts]
+
+        def embed_query(self, text):
+            return [1.0, 0.0]
+
+    path = tmp_path / "cosine_db"
+    model = FixedEmbeddings()
+    monkeypatch.setattr(config, "DB_DIR", path)
+    monkeypatch.setattr(retrieve, "_embeddings", lambda: model)
+    store = retrieve.Chroma(
+        collection_name="papers_1200",
+        embedding_function=model,
+        persist_directory=str(path),
+        collection_metadata={"hnsw:space": "cosine"},
+    )
+    store.add_texts(
+        texts=["same", "near", "orthogonal", "opposite"],
+        ids=["a", "b", "c", "d"],
+        metadatas=[{"paper_id": str(i)} for i in range(4)],
+    )
+
+    hits = retrieve.retrieve("query", k=4, chunk_size=1200)
+
+    assert [hit["text"] for hit in hits] == ["same", "near", "orthogonal", "opposite"]
+    assert [hit["distance"] for hit in hits] == pytest.approx([0.0, 0.2, 1.0, 2.0], abs=1e-5)
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "Existing collections are checked for existence/count, but their metric is "
+    "not checked before distances are interpreted as cosine."
+))
+def test_existing_noncosine_index_should_be_rejected(monkeypatch, tmp_path):
+    """A confirmed missing safeguard, NOT proof the user's index uses L2."""
+    path = tmp_path / "l2_db"
+    client = retrieve.chromadb.PersistentClient(path=str(path))
+    collection = client.create_collection("papers_1200", metadata={"hnsw:space": "l2"})
+    collection.add(ids=["one"], documents=["Evidence"], embeddings=[[1.0, 0.0]])
+    monkeypatch.setattr(config, "DB_DIR", path)
+    embedding = Mock()
+    embedding.embed_query.return_value = [1.0, 0.0]
+    monkeypatch.setattr(retrieve, "_embeddings", lambda: embedding)
+
+    with pytest.raises(ValueError, match="cosine"):
+        retrieve.retrieve("question", k=1, chunk_size=1200)
