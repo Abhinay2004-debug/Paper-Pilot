@@ -1,11 +1,12 @@
 # Paired Grounding-Prompt Pilot — Manual Review
 
 **Repository:** Abhinay2004-debug/Paper-Pilot  
-**Branch inspected:** `arena/cc30cec0-paper-pilot` (branched from `7942d12a55f2eb7f342c1a2b9b4c40c07cbf8d74` on `arena/67e3edac-paper-pilot`) — HEAD `7942d12`  
+**Branch inspected:** `arena/62fa9e40-paper-pilot`, branched from `30392af4556679e47bfcbff574906361d1552412` (formerly `arena/67e3edac-paper-pilot`; the earlier `arena/cc30cec0-paper-pilot` branch at `7942d12` was consolidated into this one and deleted, and that commit is no longer in this repository's history)  
 **Runs:** `baseline_answers.jsonl` (`legacy_v1`, run `5d4eedb9…`, prompt `d24e2c0e…`) and `grounded_answers.jsonl` (`evidence_v2`, run `baee8711…`, prompt `a76c302f…`)  
 **Settings (reported matching):** `gemini-3.5-flash-lite`, `sentence-transformers/all-MiniLM-L6-v2`, `chunk=1200`, `overlap=200`, `k=4`, `threshold=0.62`, `seed=42`, dataset `611cb5a2…`  
 **Selection (24, same order, same IDs):** `Q73, Q51, Q25, Q83, Q98, Q70, Q119, Q33, Q49, Q1, Q16, Q106` (in-scope, one per paper) + `oos_051, oos_044, oos_028, oos_039, oos_005, oos_025, oos_055, oos_057, oos_068, oos_069, oos_078, oos_076` (8 hard-negative, 2 adjacent, 2 unrelated)  
 **Counts (from JSONL):** Baseline 5/12 in-scope generator refusals, Grounded 4/12; both 12/12 OOS exact refusals (2 gate + 10 generator); no execution failures. Gate rule `hits[0].distance > 0.62` identical; comparison script reports matching hits.  
+**Scope of this document:** §1–§8 review the **`evidence_v2` vs `legacy_v1`** pilot and its conclusion. The separate **`evidence_v3`** pilot is reviewed in §9, which supersedes §7's verdict on whether the grounding prompt is worth promoting.  
 **Reviewer method:** Every paired answer judged against its *actual saved hits* (`text`, `paper_id`, `title`, `page`, `distance`, `source_url`), not benchmark scope labels or expected answers (known contaminated). Categories per `PROMPT_COMPARISON.md`: `correct, partial, unsupported, appropriate_refusal, appropriate_correction, false_refusal, uncertain`. PDFs checked where needed to distinguish full-paper truth from evidence actually supplied to the generator, and to verify hit fidelity. No new Gemini calls.
 
 ---
@@ -228,3 +229,76 @@ Rationale (per instructions: judge on reviewed answers, not refusal counts):
 ---
 
 *Manual judgments completed 2026-12-05. No code or branch changes made; no new model calls. Files reviewed: `ask.py`, `PROMPT_COMPARISON.md`, `REPOSITORY_ASSESSMENT.md`, 12 source PDFs, and the 48 question records pasted in this review task (24 IDs ×2 prompts).*
+
+---
+
+## 9. `evidence_v3` pilot (run `1d1f46e5…`, 2026-12-05)
+
+**Why this section exists.** §7 recommended *not* promoting `evidence_v2`, on the grounds that it fixed nothing it was designed to fix (Q73/Q106 false refusals persisted) while introducing two new groundedness errors (Q83 false absence claim, Q33 "B-1 positive" mislabel). `evidence_v3` was written specifically to address those four defects. This section reports that run.
+
+**What `evidence_v3` changes vs `evidence_v2`** (sentence-level diff, verified by recomputing the digest):
+
+- **Added:** `"First identify what the excerpts actually state, then decide."`
+- **Replaced:** `"Topic overlap alone is not sufficient evidence."` → `"Topic overlap alone is not sufficient evidence — but if an excerpt directly defines, describes, or names the requested mechanism, dataset, or result, that IS sufficient; answer and cite it directly."`
+
+Nothing else changes; gate rule, threshold, refusal string, `k`, chunking and prompt plumbing are untouched.
+
+### 9.1 Provenance (verified independently, not asserted)
+
+| Check | Result |
+| --- | --- |
+| `prompt_sha256` recomputed from `ask.py` | `c6dfee78…8e268d9` — **matches** the run config |
+| `EVIDENCE_SYSTEM` digest vs §1 | `a76c302f…` — matches the `evidence_v2` run |
+| `LEGACY_SYSTEM` digest vs §1 | `d24e2c0e…` — matches the `legacy_v1` run |
+| Pilot selection re-run, `seed=42` | 24 questions, 12 in-scope, **identical IDs and order** to `selected_question_ids` |
+| `dataset_sha256`, `model`, `k`, `max_distance`, `chunk_size`, `overlap` | identical to the `evidence_v2` run |
+| Retrieval held fixed | Q25 hit distances `0.5032`/`0.5702` reproduce §2's `0.503`/`0.570`; Q73 distances identical to §2 |
+
+This is a prompt-only comparison. **Provenance gap:** `code_revision` = `1dfc3338…` does not exist in this repository's history (`git cat-file` fails; so does `7942d12` from §1's original header). The run therefore came from an uncommitted working tree, and the only verified link between that tree and this one is the prompt digest above.
+
+### 9.2 Results by case (in-scope, 12)
+
+Judged against the run's own saved hits, exactly as §2. PDF pages re-extracted for every disputed cell.
+
+| Q | §2 verdict (`evidence_v2`) | `evidence_v3` | Status |
+| --- | --- | --- | --- |
+| **Q106** | false_refusal | Answers "WikiEval" + purpose, cites p.5 | ✅ **fixed** |
+| **Q83** | partial + false absence claim | Quotes ">20% drop", 20/30-doc below closed-book 56.1%, per Figure 5 | ✅ **fixed** |
+| **Q33** | partial + "B-1 positive passages" mislabel | "B−1 negative passages derived from the positive passages of other questions" | ✅ **fixed** |
+| **Q73** | false_refusal | false_refusal (70.0 s latency — see §9.4) | ❌ **still broken** |
+| Q98 | partial (helpful, gap flagged) | partial (helpful, gap flagged) | = |
+| Q51 | correct, calibrated | correct, calibrated | = |
+| Q25 | correct | correct | = |
+| Q49 | correct | correct | = |
+| Q1 | correct | correct | = |
+| Q16 | correct | correct | = |
+| Q70 | appropriate_refusal (retrieval miss) | appropriate_refusal | = |
+| Q119 | appropriate_refusal (retrieval miss) | appropriate_refusal | = |
+
+Out-of-scope: **12/12 exact refusals**, 10 generator + 2 gate (`oos_078` d=0.7943, `oos_076` d=0.8375), same composition as §3. No new non-refusals, no unsafe answers.
+
+**Every regression §5 attributed to `evidence_v2` is gone, and nothing regressed in its place.**
+
+### 9.3 Why the loosening is bounded — the `oos_069` probe
+
+`oos_069` asks for the difference between BM25 `k1`/`b` and TF-IDF term weighting. The supplied hits literally contain *"BM25 parameters b = 0.4 … k1 = 0.9"*. Under v3's new clause an excerpt that "directly … names the requested mechanism" **is** sufficient — yet v3 refused, because TF-IDF weighting is not in the hits. That is the exact failure mode the loosening could have caused, tested against real hits, and it held. Same for `oos_051` (RAGTruth F1 correlation), where the hits contained an unrelated numeric table.
+
+### 9.4 Open item: Q73 is not settled
+
+Q73 took **70.0 s** against 1–15 s for every other call in the run, and `oos_025` later failed with `429 RESOURCE_EXHAUSTED` (free tier, 15 req/min) before succeeding on retry. Q73 was the run's first call. A 70 s latency ending in a refusal, with `max_retries=2` in `llm.py`, is consistent with a throttled/retried call rather than a clean generation.
+
+The evidence *is* in hit 1 (p.4: *"serves as a lossy compressor … extra details are filtered and left out … grounds the hypothetical vector to the actual corpus"* — re-verified in the PDF), so a refusal remains a generation failure. But **whether v3 specifically fails Q73 cannot be concluded from one throttled attempt.** Re-test: 3 reps on v3 and on v2, paced under quota.
+
+Separately, Q98's closing clause *"nor is the 70B model size mentioned in the text"* overreaches: Table 2 on p.7 — the page of hit 1's own citation — lists the `70B` row. The claim is true of the *excerpts* but not of the *text*. Wording-only defect, same class as v2's Q83 error but correctly scoped to the supplied evidence; it does not affect the answer's substance.
+
+### 9.5 Verdict
+
+**`evidence_v3` is a strict improvement over `evidence_v2` on this pilot, and resolves all three actionable defects §5 recorded.** §7's stated blockers are cleared:
+
+1. §7.1 "refusal counts are misleading" — addressed: the improvement is not a count artifact. Three specific, previously documented failures changed category, each verified against re-extracted PDF text.
+2. §7.3 "one win offset by two regressions" — addressed: the two regressions (Q83, Q33) are now correct, with no new ones.
+3. §7.4 "root cause not addressed" — **partially** addressed: Q106 was a generation failure despite adequate evidence and v3 fixes it; Q73 is the same class and remains open, pending §9.4.
+
+**Remaining limitations, unchanged from §8:** n=12 in-scope, single generation per question, single seed — no statistical claim is possible. The Q73 re-test and a multi-seed run (≥3 seeds) are still required before promoting `evidence_v3` to `DEFAULT_PROMPT_VERSION`. Until then it stays opt-in.
+
+*§9 judgments and verifications added 2026-12-06 against run `1d1f46e5…`; no new model calls were made. PDF checks re-extracted with PyMuPDF from `paperpilot/data/papers/`.*
