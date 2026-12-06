@@ -159,7 +159,7 @@
       "paper_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
       "section": "Pretraining Details",
       "question": "What hardware and training compute were required to pre-train Llama 2 70B on 2 trillion tokens?",
-      "expected_answer": "Llama 2 70B was trained on 1,720,320 GPU hours using NVIDIA A100s at 400W peak power capacity per device, emitting an estimated 291.42 tonnes of CO2eq. The 70B figures come from Table 2 of the paper.",
+      "expected_answer": "Llama 2 70B was trained on Meta's Research SuperCluster and internal production clusters, both using NVIDIA A100s, for 1,720,320 GPU hours at a peak power capacity of 400W per device, emitting an estimated 291.42 tCO2eq. The figures come from Table 2 of the paper.",
       "evidence": {
         "page": 7,
         "quote": "Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency."
@@ -191,10 +191,10 @@
       "paper_title": "SELF-RAG: Learning to Retrieve, Generate, and Select through Self-Reflection",
       "section": "Inference-time Algorithms",
       "question": "What inference-time weights does SELF-RAG recommend by default for combining the relevance, support and utility reflection tokens?",
-      "expected_answer": "SELF-RAG does not fix static default weights; instead, the weight terms w_G in Equation 4 are flexible hyperparameters adjusted at inference time. Users can tune these weights dynamically depending on the task—for example, increasing the ISSUP weight to enforce strict factual grounding.",
+      "expected_answer": "As a default configuration SELF-RAG assigns the weight terms for ISREL, ISSUP and ISUSE values of 1.0, 1.0 and 0.5 respectively. The retrieval threshold is set to 0.2 for most tasks and to 0 for ALCE, where citation requirements demand more retrieval.",
       "evidence": {
-        "page": 6,
-        "quote": "The weights w G in Eq. 4 are hyperparameters that can be adjusted at inference time to enable customized behaviors at test time. For instance, to ensure that result y is mostly supported by evidence, we can set a weight term for the ISSUP score higher"
+        "page": 7,
+        "quote": "As a default configuration, we assign the weight terms ISREL , ISSUP , ISUSE values of 1.0, 1.0 and 0.5, respectively."
       },
       "difficulty": "hard",
       "answer_type": "qualitative"

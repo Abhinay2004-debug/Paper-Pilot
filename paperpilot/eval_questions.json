@@ -1093,7 +1093,7 @@
       "paper_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
       "question": "What hardware and training compute were required to pre-train Llama 2 70B on 2 trillion tokens?",
       "domain": "Training Compute",
-      "expected_answer": "Llama 2 70B was pre-trained on Meta's Research SuperCluster using 1,722,368 GPU hours on NVIDIA A100-80GB GPUs (with power consumption around 350W per GPU and total carbon emissions estimated at 291.2 tCO2eq).",
+      "expected_answer": "Llama 2 70B was trained on Meta's Research SuperCluster and internal production clusters, both using NVIDIA A100s, for 1,720,320 GPU hours at a peak power capacity of 400W per device, emitting an estimated 291.42 tCO2eq (Table 2).",
       "verification_rationale": null
     },
     {
@@ -1324,7 +1324,7 @@
       "paper_title": "SELF-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
       "question": "What inference-time weights (w_{\\text{ISREL}}, w_{\\text{ISSUP}}, w_{\\text{ISUSE}}) are recommended by default in SELF-RAG?",
       "domain": "Critic Weight Parameters",
-      "expected_answer": "Default critic weights are set to w_{\\text{ISREL}} = 1.0, w_{\\text{ISSUP}} = 1.0, and w_{\\text{ISUSE}} = 0.5. On citation-heavy tasks (like ALCE/ASQA), w_{\\text{ISSUP}} can be increased to penalize unsupported claims aggressively.",
+      "expected_answer": "As a default configuration SELF-RAG assigns the weight terms for ISREL, ISSUP and ISUSE values of 1.0, 1.0 and 0.5 respectively. The retrieval threshold is set to 0.2 for most tasks and to 0 for ALCE, where citation requirements demand more retrieval.",
       "verification_rationale": null
     },
     {
