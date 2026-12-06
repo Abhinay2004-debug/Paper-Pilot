@@ -125,6 +125,41 @@ Recorded so they are not re-run.
 None of these affect the 24-question pilot path except Q51's grounding, and Q76
 and Q67 are never selected by `select_questions(pilot=True)`.
 
+## Why precision@4 = 74.8% and page recall = 58.3% are both true
+
+`evaluation_results.json` reports precision@4 0.748, MRR 0.872, hit rate 0.967
+and out-of-scope refusal 0.10. Those are real numbers from `evaluate.py`. They
+measure less than their names suggest.
+
+**The relevance rule.** `evaluate.py` marks a retrieved chunk relevant when it
+is from the expected paper *and* shares **two meaningful words** with the
+expected answer. The median answer supplies 26 such words, so matching two is
+close to free. Measured directly:
+
+| Chunk drawn from | Passes the ">=2 answer terms" rule |
+| --- | --- |
+| The expected paper | 447/600 = **74.5%** |
+| A different paper | 289/720 = **40.1%** |
+
+A right-paper chunk passes three times in four regardless of what it contains.
+So precision@4 0.748 is essentially reporting *"the retriever returned the right
+paper"* — which is also what hit rate 0.967 says. Neither is measuring the right
+passage, and neither can distinguish an answerable chunk from a neighbouring one.
+
+**MRR is inflated by the same rule**, since relevance is decided by that keyword
+test. A rank-1 chunk from the correct paper scores 1.0 whether or not it
+contains the evidence.
+
+**The 58.3% page-level figure is not a contradiction of 74.8%.** It asks a
+different question — is the cited evidence page among the hits — and gets a
+different, lower answer. Neither is "the" accuracy. The 74.8% is a retrieval
+sanity check; 58.3% is the figure that constrains answers.
+
+**Out-of-scope: 0.10 is gate-only.** `refusal_rate` counts only questions whose
+distance exceeded `MAX_DISTANCE`; it never calls the model. End-to-end measured
+on the 24-question pilot, refusals are **12/12**. The 0.10 in the file is not
+a failure rate and should not be quoted as one.
+
 ## What is not established
 
 - n = 12 in-scope questions. One question is 8 percentage points. The 10/12
