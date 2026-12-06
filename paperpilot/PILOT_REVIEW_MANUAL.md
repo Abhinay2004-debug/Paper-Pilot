@@ -263,9 +263,9 @@ Judged against the run's own saved hits, exactly as §2. PDF pages re-extracted 
 | Q | §2 verdict (`evidence_v2`) | `evidence_v3` | Status |
 | --- | --- | --- | --- |
 | **Q106** | false_refusal | Answers "WikiEval" + purpose, cites p.5 | ✅ **fixed** |
-| **Q83** | partial + false absence claim | Quotes ">20% drop", 20/30-doc below closed-book 56.1%, per Figure 5 | ✅ **fixed** |
+| **Q83** | partial + false absence claim | **temp 0.7** (run `1d1f46e5`): quoted ">20% drop", 20/30-doc below closed-book 56.1% → appeared fixed. **temp 0.0** (run `5d518e70`): claims the excerpts "do not explicitly state a direct comparative rule" → **false absence claim returns** | ⚠️ **not fixed** |
 | **Q33** | partial + "B-1 positive passages" mislabel | "B−1 negative passages derived from the positive passages of other questions" | ✅ **fixed** |
-| **Q73** | false_refusal | false_refusal (70.0 s latency — see §9.4) | ❌ **still broken** |
+| **Q73** | false_refusal | false_refusal (70.0 s at temp 0.7, 98.9 s at temp 0.0 — see §9.4) | ❌ **still broken** |
 | Q98 | partial (helpful, gap flagged) | partial (helpful, gap flagged) | = |
 | Q51 | correct, calibrated | correct, calibrated | = |
 | Q25 | correct | correct | = |
@@ -278,6 +278,8 @@ Judged against the run's own saved hits, exactly as §2. PDF pages re-extracted 
 Out-of-scope: **12/12 exact refusals**, 10 generator + 2 gate (`oos_078` d=0.7943, `oos_076` d=0.8375), same composition as §3. No new non-refusals, no unsafe answers.
 
 **Every regression §5 attributed to `evidence_v2` is gone, and nothing regressed in its place.**
+
+> **Superseded by §9.6.** The table above is the temp-0.7 run. Re-running at the pinned temperature (§9.6) keeps Q106 and Q33 fixed, but **Q83 is not fixed** — the false absence claim reappears. See §9.6 before relying on any cell above.
 
 ### 9.3 Why the loosening is bounded — the `oos_069` probe
 
@@ -302,3 +304,68 @@ Separately, Q98's closing clause *"nor is the 70B model size mentioned in the te
 **Remaining limitations, unchanged from §8:** n=12 in-scope, single generation per question, single seed — no statistical claim is possible. The Q73 re-test and a multi-seed run (≥3 seeds) are still required before promoting `evidence_v3` to `DEFAULT_PROMPT_VERSION`. Until then it stays opt-in.
 
 *§9 judgments and verifications added 2026-12-06 against run `1d1f46e5…`; no new model calls were made. PDF checks re-extracted with PyMuPDF from `paperpilot/data/papers/`.*
+
+---
+
+## 9.6 Re-run at pinned temperature (run `5d518e70…`, 2026-12-06)
+
+**Why.** §9 was collected at the library's default `temperature=0.7` — a single unseeded sample per question. §8 listed that as a limitation but it could not be measured. `config.DEFAULT_TEMPERATURE = 0.0` now pins it (`50b6ef1`), and this section is the first reproducible run.
+
+**Provenance (verified, not asserted).**
+
+| Check | Result |
+| --- | --- |
+| `run_id` | `5d518e70…` (distinct from `1d1f46e5…`) |
+| `temperature` | `0.0` |
+| `code_revision` | `378fb55…` — present in this repository |
+| `prompt_sha256` | `c6dfee78…` — unchanged, so the prompt text is identical to §9 |
+| `dataset_sha256`, `seed`, `selected_question_ids` | identical to §9 |
+| `runtime_source_sha256` | `4ab2f45f…`; reproduces exactly as a mixed line-ending checkout (CRLF in `ask.py`, `llm.py`, `config.py`, `evaluate_answers.py`, `evaluation_records.py`; LF in `retrieve.py`, `chunking.py`), so the run used the committed code |
+
+**Counts.** 24/24 successful, no errors, no 429. In-scope refusals **3/12** (Q73, Q70, Q119) — the same set, so pinning temperature did not change which questions fail.
+
+**What changed versus §9.** Three findings, one of which invalidates a §9 claim:
+
+1. **Q83 regresses to the v2 defect** (corrected in §9.2). At 0.7 it quoted the ">20% drop / below closed-book" sentence; at 0.0 it asserts the excerpts lack a comparative rule. Lost-in-the-Middle p.5 states that rule explicitly, so this is a false absence claim. **The §9 "Q83 fixed" verdict was sampling luck, not a prompt improvement.** This alone justifies having pinned the temperature: the previous conclusion would have been promoted on noise.
+2. **Q106 improves.** Terse and direct: "the dataset … is called **WikiEval** [RAGAS, p. 5]" — no speculative aside about "Es et al.".
+3. **Q98 improves.** The false "nor is the 70B model size mentioned in the text" is gone; the gap is now scoped to the excerpts, which is accurate (Llama 2 p.7 Table 2 does list a `70B` row, but not in the supplied hits).
+
+**Out-of-scope: 11/12 exact refusals, one behavioural change.** `oos_069` (BM25 `k1`/`b` vs TF-IDF) no longer returns the sentinel. It quotes the real constants (`b = 0.4`, `k1 = 0.9`, DPR p.5) and states that TF-IDF weighting is not covered. The *content* is still a correct refusal with a verbatim citation — it does not answer the question — but any metric keyed on the exact refusal string now reads it as a non-refusal. `summarize_answers.behaviour_counts` reports `non_exact_refusal_responses: 10`, `final_exact_refusals: 14`. If the sentinel is a hard requirement, this needs an explicit decision rather than being quietly counted either way.
+
+**Revised verdict.** `evidence_v3` still fixes **two** of the four §5 defects (Q106, Q33) and no longer has an established Q83 win. Q73 remains a refusal. The case for promoting it to default is therefore **weaker than §9 claimed**, and one defect (Q83) is a known prompt-wording failure that `evidence_v3` does not address — it needs either a further prompt revision or the retrieval fix in §9.7.
+
+*Added 2026-12-06 against run `5d518e70…`; no new model calls were made beyond that run.*
+
+---
+
+## 9.7 Retrieval boundary — the Q73 root cause, and the fix
+
+**Diagnosis (measured, not inferred).** Splitting page 4 of HyDE with the production settings (`chunk_size=1200`, `overlap=200`) yields four windows:
+
+```
+chunk 0:  "...ungrounded factually ... relevance pattern"   <- the premise
+chunk 1:  "...serves as a lossy compressor ..."              <- the recorded hit
+chunk 0 and 1 are 770 characters apart; overlap is 200
+no single chunk contains both halves
+```
+
+The answer requires joining those two sentences. The generator was given only the mechanism, and refused — correctly, given what it saw. **Q73 is a retrieval-boundary failure, not prompt over-conservatism**, which is why no prompt wording fixed it and why it took 70 s (0.7) and 98.9 s (0.0): the latency is unrelated to the 429.
+
+§7.4 of this document attributed the Q73/Q106 refusals to "model-level instruction-following / over-conservatism". That is right for Q106 (evidence was present) and **wrong for Q73**.
+
+**Fix.** `retrieve(..., neighbour_radius=N)` re-joins each hit with chunks within `N` of it on the same page, using the `chunk_id` already stored by `ingest.py`. No re-ingest, no index change.
+
+- `neighbour_radius=0` is the default and is byte-identical to the previous behaviour.
+- The gate is unchanged: `hits[0]["distance"]` is still the distance of the *originally retrieved* chunk, so `MAX_DISTANCE = 0.62` keeps meaning the same thing. Only the evidence shown to the generator grows.
+- If the store cannot serve `get(where=...)`, expansion degrades to the plain chunk rather than raising.
+- Exposed as `evaluate_answers.py --neighbour-radius N`, and recorded in the run config so a run names its own retrieval setting.
+
+**Verified on the real page.** Expanding the recorded hit (chunk 1) by `-1` recovers the premise: chunk 0 contains `ungrounded factually`. Context for that hit grows 1,166 → 2,363 chars. Tests cover radius 0 (no `get()` call, text untouched), radius 1 (premise re-joined in document order, chunk 3 correctly excluded), graceful degradation, and that widening cannot flip a below-threshold hit into a refusal.
+
+**Not yet measured end-to-end.** This section proves the *mechanism* delivers the missing premise; it does not prove the generator will then answer. That requires one run:
+
+```
+python evaluate_answers.py --pilot --seed 42 --prompt evidence_v3 --neighbour-radius 1 --pause 5 --output v3_neighbour1.jsonl
+```
+
+Expected: Q73 either answers (fix confirmed) or refuses again (fix insufficient, and the refusal is then genuinely model-level). Q70 may improve for the same reason — its evidence sits on ReAct pp.1–3, which the retrieved chunks did not cover.
