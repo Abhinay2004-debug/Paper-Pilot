@@ -52,6 +52,35 @@ Each chunk size has its own Chroma collection. Ingestion rebuilds that collectio
 - `evaluate.py` checks a custom retrieval hit (expected paper ID + keyword) and out-of-scope threshold refusal; it does not measure final answer correctness or faithfulness.
 - Answers default to the evidence-sufficiency prompt (`evidence_v2`). Use `--prompt legacy_v1` to compare with the previous prompt. Neither prompt guarantees correctness.
 
+## Results
+
+Measured on 24 pilot questions (12 in-scope, one per paper, plus 12
+out-of-scope), temperature 0, `k=8`, neighbour expansion on:
+
+| Measure | Value |
+| --- | --- |
+| In-scope answered correctly | 10 / 12 |
+| Out-of-scope correctly refused | 12 / 12 |
+| Page-level recall@4 | 7 / 12 |
+
+Full detail, including the two remaining in-scope failures and the theories
+that were tested and rejected: [RESULTS.md](RESULTS.md).
+
+Two things worth knowing before quoting any number in this repo:
+
+- **`precision_at_k` / `mrr` / `hit_rate_at_k` in `evaluation_results.json` are
+  lenient.** A chunk counts as relevant if it comes from the right paper and
+  shares two words with the expected answer. Measured, a right-paper chunk
+  passes that rule 74.5% of the time regardless of its content, so those
+  metrics are reporting *"the retriever found the right paper"*. See
+  [RESULTS.md](RESULTS.md).
+- **`out_of_scope_refusal_rate` is gate-only.** It never calls the model. The
+  end-to-end figure on the pilot is 12/12.
+
+Of the 120 in-scope questions, 12 carry hand-verified page + verbatim quote
+evidence. The rest have a prose `expected_answer` only; automatic labelling was
+attempted and did not reach a usable accuracy. See [LABELLING.md](LABELLING.md).
+
 ## Compare grounding prompts
 
 See [PROMPT_COMPARISON.md](PROMPT_COMPARISON.md) for the paired 24-question pilot, safe resume commands, quota cautions, manual review rubric, and provenance limitations. The benchmark and retrieval settings are intentionally held fixed. Historical answer files are not overwritten, and non-refusal is never treated as automatic correctness.
