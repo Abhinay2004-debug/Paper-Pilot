@@ -23,3 +23,7 @@ paperpilot/answer_evaluation_*.jsonl
 paperpilot/baseline_answers.jsonl
 paperpilot/grounded_answers.jsonl
 paperpilot/*_reviewed.jsonl
+
+# Generated label-verification page and its picks (rebuild with verify_labels.py)
+paperpilot/verify_labels.html
+paperpilot/label_picks.json
