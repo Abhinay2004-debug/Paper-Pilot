@@ -318,6 +318,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     result = Result()
+    if not os.path.exists(args.path):
+        here = os.path.dirname(os.path.abspath(__file__))
+        print(f"{args.path}: file not found (looked in {os.getcwd()})")
+        print("  Save the labeller's JSON here first, e.g. "
+              f"{os.path.join(here, 'pilot_evidence.json')}")
+        print("  Then re-run. Nothing was validated.")
+        return 2
     with open(args.path, encoding="utf-8") as handle:
         raw_original = handle.read()
     raw = raw_original
