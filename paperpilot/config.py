@@ -12,6 +12,11 @@ EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 # Flash-Lite has a much larger free-tier daily quota than full Flash.
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+# Generation temperature. 0.0 makes runs reproducible: at the library default
+# (0.7) a single generation per question cannot be replicated, so pilot
+# differences mix prompt effect with sampling noise.
+DEFAULT_TEMPERATURE = 0.0
+
 # LangChain RecursiveCharacterTextSplitter measures chunk_size in characters,
 # not words. These defaults are starting points and should be evaluated.
 DEFAULT_CHUNK_SIZE = 1200

@@ -92,6 +92,7 @@ def build_run_config(questions, dataset_bytes, *, prompt_version, chunk_size, k,
     return {
         "schema_version": 2,
         "model": MODEL_NAME,
+        "temperature": config.DEFAULT_TEMPERATURE,
         "embedding_model_configured": config.EMBED_MODEL,
         "chunk_size": chunk_size,
         "configured_overlap": config.CHUNK_OVERLAP,

@@ -25,7 +25,8 @@ def _chat_model():
     return ChatGoogleGenerativeAI(
         model=MODEL_NAME,
         google_api_key=api_key,
-        max_retries=2,
+        temperature=config.DEFAULT_TEMPERATURE,
+        max_retries=2,   # a 429 is retried with backoff before surfacing
         timeout=120,
     )
 

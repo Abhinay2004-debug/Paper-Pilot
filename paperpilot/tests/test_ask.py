@@ -152,3 +152,14 @@ def test_invalid_prompt_fails_before_retrieval(monkeypatch):
     with pytest.raises(ValueError, match="Unknown prompt"):
         ask.answer("Question", 1200, prompt_version="typo")
     query.assert_not_called()
+
+
+def test_generation_temperature_is_pinned_for_reproducibility():
+    """A stochastic default makes single-generation pilots unreplicable."""
+    assert ask.config.DEFAULT_TEMPERATURE == 0.0
+    import llm
+    source = (ask.config.BASE_DIR / "llm.py").read_text()
+    assert "temperature=config.DEFAULT_TEMPERATURE" in source
+    # Every run record must name the sampling setting it used.
+    eval_source = (ask.config.BASE_DIR / "evaluate_answers.py").read_text()
+    assert '"temperature": config.DEFAULT_TEMPERATURE' in eval_source
