@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 import random
 import subprocess
@@ -156,7 +157,7 @@ def is_fatal_error(error):
             )))
 
 
-def run_evaluation(questions, output_path, run_config, *, resume=False):
+def run_evaluation(questions, output_path, run_config, *, resume=False, pause=0.0):
     """Append attempts for exactly one run; fail closed on mismatched resume."""
     output_path = Path(output_path)
     run_id = digest(run_config)
@@ -192,6 +193,10 @@ def run_evaluation(questions, output_path, run_config, *, resume=False):
             output.write(json.dumps(manifest, ensure_ascii=False) + "\n")
             output.flush()
         for index, item in enumerate(remaining, 1):
+            if pause and (index > 1 or resume):
+                # Free-tier quota is per minute; spacing calls avoids 429s,
+                # which otherwise surface as recorded error attempts.
+                time.sleep(pause)
             print(f"[{index}/{len(remaining)}] {item['id']} ({item['scope']})")
             record = {
                 "record_type": "question", "run_id": run_id,
@@ -242,6 +247,8 @@ def build_parser():
     parser.add_argument("--output", type=Path, help="New JSONL output; default answer_evaluation_<prompt>.jsonl.")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Print selection/settings; no retrieval, generation, or output write.")
+    parser.add_argument("--pause", type=float, default=0.0,
+                        help="Seconds to wait between questions (use ~5 on the free tier to avoid 429s).")
     return parser
 
 
@@ -267,7 +274,7 @@ def main():
             print(json.dumps(settings, indent=2))
             return
         output = args.output or BASE_DIR / f"answer_evaluation_{args.prompt}.jsonl"
-        run_evaluation(questions, output, settings, resume=args.resume)
+        run_evaluation(questions, output, settings, resume=args.resume, pause=args.pause)
     except ValueError as error:
         parser.error(str(error))
 
