@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "dataset_name": "PaperPilot pilot evidence",
+  "counts": {
+    "in_scope": 12,
+    "out_of_scope": 0,
+    "total": 12
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "number": 1,
+      "scope": "in_scope",
+      "paper_id": "1706.03762",
+      "paper_title": "Attention Is All You Need",
+      "section": "Background",
+      "question": "What primary limitation of Recurrent Neural Networks (RNNs) does the Transformer architecture overcome?",
+      "expected_answer": "Recurrent models factor computation along symbol positions, resulting in an inherently sequential nature that precludes parallelization within training examples. The Transformer architecture overcomes this limitation by relying entirely on attention mechanisms, enabling full parallelization during training.",
+      "evidence": {
+        "page": 2,
+        "quote": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
+      },
+      "difficulty": "easy",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q16",
+      "number": 2,
+      "scope": "in_scope",
+      "paper_id": "1810.04805",
+      "paper_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "section": "Fine-tuning BERT",
+      "question": "How is BERT fine-tuned for extractive question answering on datasets like SQuAD v1.1?",
+      "expected_answer": "BERT represents the input question and passage as a single packed sequence using segment embeddings A and B. Fine-tuning introduces only a start vector S and an end vector E to predict the probabilities of span boundaries across the passage tokens.",
+      "evidence": {
+        "page": 6,
+        "quote": "We only introduce a start vector S ∈RH and an end vector E ∈RH during fine-tuning. The probability of word i being the start of the answer span is computed as a dot product between Ti and S followed by a softmax over all of the words in the paragraph"
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q25",
+      "number": 3,
+      "scope": "in_scope",
+      "paper_id": "1908.10084",
+      "paper_title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "section": "Model Architecture",
+      "question": "Why is the element-wise difference vector |u - v| critical when fine-tuning SBERT with the classification objective?",
+      "expected_answer": "When fine-tuning SBERT with a classification objective, the element-wise difference vector measures the distance between the dimensions of the two sentence embeddings. This ensures that semantically similar sentence pairs are pulled closer together while dissimilar pairs are pushed further apart.",
+      "evidence": {
+        "page": 8,
+        "quote": "The element-wise difference measures the distance between the dimensions of the two sentence embeddings, ensuring that similar pairs are closer and dissimilar pairs are further apart."
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q33",
+      "number": 4,
+      "scope": "in_scope",
+      "paper_id": "2004.04906",
+      "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "section": "Dense Passage Retriever",
+      "question": "How does the \"in-batch negatives\" training technique function in DPR?",
+      "expected_answer": "In-batch negatives reuse passage embeddings within a mini-batch of size B. For each question, its paired passage serves as the positive example while the remaining B-1 passages for other questions in the same batch act as negative examples, effectively training across B^2 pairs.",
+      "evidence": {
+        "page": 3,
+        "quote": "In this way, we reuse computation and effectively train on B 2 ( qi , pj ) question/passage pairs in each batch. Any ( qi , pj ) pair is a positive example when i = j, and negative otherwise."
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q49",
+      "number": 5,
+      "scope": "in_scope",
+      "paper_id": "2005.11401",
+      "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "section": "Experiments & Results",
+      "question": "What impact does increasing the number of retrieved documents k at test time have on RAG-Sequence vs RAG-Token?",
+      "expected_answer": "Increasing the number of retrieved documents at test time monotonically improves open-domain QA results for RAG-Sequence. In contrast, performance for RAG-Token peaks at 10 retrieved documents and does not continue to improve beyond that threshold.",
+      "evidence": {
+        "page": 8,
+        "quote": "retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents."
+      },
+      "difficulty": "hard",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q51",
+      "number": 6,
+      "scope": "in_scope",
+      "paper_id": "2201.11903",
+      "paper_title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "section": "Introduction",
+      "question": "What is Chain-of-Thought (CoT) prompting, and how does it differ from standard few-shot prompting?",
+      "expected_answer": "Chain-of-Thought prompting augments few-shot exemplars with intermediate reasoning steps leading to the final answer, rather than presenting only input-output pairs as in standard prompting. Empirical evaluations demonstrate that this approach enables models to solve complex arithmetic and symbolic reasoning tasks.",
+      "evidence": {
+        "page": 1,
+        "quote": "language models via a simple method called chain-of-thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting."
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q70",
+      "number": 7,
+      "scope": "in_scope",
+      "paper_id": "2210.03629",
+      "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "section": "ReAct Framework",
+      "question": "Why are ReAct agent trajectories more human-interpretable and controllable than black-box LLM outputs?",
+      "expected_answer": "ReAct agent trajectories provide an interpretable sequential decision-making process where humans can easily inspect internal reasoning and factual correctness. Furthermore, humans can actively control or steer agent behavior during execution through thought editing.",
+      "evidence": {
+        "page": 4,
+        "quote": "ReAct promises an interpretable sequential decision making and reasoning process where humans can easily inspect reasoning and factual correctness. Moreover, humans can also control or correct the agent behavior on the go by thought editing"
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q73",
+      "number": 8,
+      "scope": "in_scope",
+      "paper_id": "2212.10496",
+      "paper_title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "section": "Methodology",
+      "question": "Why does HyDE work even when the generated hypothetical document contains factual errors or hallucinations?",
+      "expected_answer": "HyDE uses an unsupervised contrastive encoder to map the generated document into an embedding vector. The dense bottleneck of the encoder acts as a lossy compressor that filters out hallucinated or false details while retaining the core relevance patterns needed to match real corpus documents.",
+      "evidence": {
+        "page": 2,
+        "quote": "we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding."
+      },
+      "difficulty": "hard",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q83",
+      "number": 9,
+      "scope": "in_scope",
+      "paper_id": "2307.03172",
+      "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "section": "Context Length & Position Analysis",
+      "question": "How does increasing context length (e.g. from 10 to 30 documents) affect performance when the target information is hidden in the middle?",
+      "expected_answer": "Language models experience severe performance degradation when relevant information is located in the middle of their input context. As the context length increases, the middle portion becomes larger and performance on target information hidden in the middle degrades further.",
+      "evidence": {
+        "page": 5,
+        "quote": "Performance is highest when relevant information occurs at the very start or end of the context, and rapidly degrades when models must reason over information in the middle of their input context."
+      },
+      "difficulty": "hard",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q98",
+      "number": 10,
+      "scope": "in_scope",
+      "paper_id": "2307.09288",
+      "paper_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+      "section": "Pretraining Details",
+      "question": "What hardware and training compute were required to pre-train Llama 2 70B on 2 trillion tokens?",
+      "expected_answer": "Llama 2 70B was trained on 1,720,320 GPU hours using NVIDIA A100s at 400W peak power capacity per device, emitting an estimated 291.42 tonnes of CO2eq. The 70B figures come from Table 2 of the paper.",
+      "evidence": {
+        "page": 7,
+        "quote": "Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency."
+      },
+      "difficulty": "hard",
+      "answer_type": "numeric"
+    },
+    {
+      "id": "Q106",
+      "number": 11,
+      "scope": "in_scope",
+      "paper_id": "2309.15217",
+      "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "section": "Evaluation Datasets",
+      "question": "What dataset was created by Es et al. to validate the alignment of Ragas metrics with human judgments?",
+      "expected_answer": "Es et al. created the WikiEval dataset to validate the alignment of Ragas evaluation metrics with human judgments across faithfulness, answer relevance, and context relevance.",
+      "evidence": {
+        "page": 4,
+        "quote": "To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments."
+      },
+      "difficulty": "medium",
+      "answer_type": "qualitative"
+    },
+    {
+      "id": "Q119",
+      "number": 12,
+      "scope": "in_scope",
+      "paper_id": "2310.11511",
+      "paper_title": "SELF-RAG: Learning to Retrieve, Generate, and Select through Self-Reflection",
+      "section": "Inference-time Algorithms",
+      "question": "What inference-time weights does SELF-RAG recommend by default for combining the relevance, support and utility reflection tokens?",
+      "expected_answer": "SELF-RAG does not fix static default weights; instead, the weight terms w_G in Equation 4 are flexible hyperparameters adjusted at inference time. Users can tune these weights dynamically depending on the task—for example, increasing the ISSUP weight to enforce strict factual grounding.",
+      "evidence": {
+        "page": 6,
+        "quote": "The weights w G in Eq. 4 are hyperparameters that can be adjusted at inference time to enable customized behaviors at test time. For instance, to ensure that result y is mostly supported by evidence, we can set a weight term for the ISSUP score higher"
+      },
+      "difficulty": "hard",
+      "answer_type": "qualitative"
+    }
+  ]
+}
