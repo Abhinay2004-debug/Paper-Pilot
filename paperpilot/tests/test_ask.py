@@ -17,7 +17,7 @@ def test_missing_index_propagates_without_calling_llm(monkeypatch):
         ask.answer("What is RAG?", chunk_size=800)
 
     retrieve_mock.assert_called_once_with(
-        "What is RAG?", k=ask.config.TOP_K, chunk_size=800
+        "What is RAG?", k=ask.config.TOP_K, chunk_size=800, neighbour_radius=0
     )
     generate_mock.assert_not_called()
 

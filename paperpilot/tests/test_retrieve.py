@@ -188,3 +188,81 @@ def test_existing_noncosine_index_should_be_rejected(monkeypatch, tmp_path):
 
     with pytest.raises(ValueError, match="cosine"):
         retrieve.retrieve("question", k=1, chunk_size=1200)
+
+
+def _store_with_page():
+    """Fake store holding one page split into three ordered chunks."""
+    store = Mock()
+    store.similarity_search_with_score.return_value = [(
+        SimpleNamespace(page_content="MECHANISM chunk", metadata={
+            "paper_id": "2212.10496", "title": "HyDE", "page": 4,
+            "source_url": "u", "chunk_id": 1,
+        }), 0.5556)]
+    store.get.return_value = {
+        "documents": ["PREMISE chunk", "MECHANISM chunk", "next chunk", "far chunk"],
+        "metadatas": [
+            {"paper_id": "2212.10496", "page": 4, "chunk_id": 0},
+            {"paper_id": "2212.10496", "page": 4, "chunk_id": 1},
+            {"paper_id": "2212.10496", "page": 4, "chunk_id": 2},
+            {"paper_id": "2212.10496", "page": 4, "chunk_id": 3},
+        ],
+    }
+    return store
+
+
+def test_neighbour_radius_zero_is_the_default_and_leaves_hits_untouched(chroma, db_dir, client_factory, embeddings):
+    db_dir.mkdir()
+    client_factory.return_value.get_collection.return_value.count.return_value = 3
+    chroma.return_value = _store_with_page()
+
+    hits = retrieve.retrieve("why does HyDE work?", k=4, chunk_size=1200)
+
+    assert hits[0]["text"] == "MECHANISM chunk"
+    assert hits[0]["distance"] == 0.5556
+    chroma.return_value.get.assert_not_called()
+
+
+def test_neighbour_radius_one_rejoins_the_split_premise(chroma, db_dir, client_factory, embeddings):
+    db_dir.mkdir()
+    client_factory.return_value.get_collection.return_value.count.return_value = 3
+    store = _store_with_page()
+    chroma.return_value = store
+
+    hits = retrieve.retrieve("why does HyDE work?", k=4, chunk_size=1200, neighbour_radius=1)
+
+    assert "PREMISE chunk" in hits[0]["text"]
+    assert "MECHANISM chunk" in hits[0]["text"]
+    # chunk 2 is adjacent (|2-1| == 1) so it is included; chunk 3 is not
+    assert "next chunk" in hits[0]["text"]
+    assert "far chunk" not in hits[0]["text"]
+    # chunks are rejoined in order, not in query order
+    assert hits[0]["text"].index("PREMISE") < hits[0]["text"].index("MECHANISM")
+    # the gate still sees the originally retrieved chunk's distance
+    assert hits[0]["distance"] == 0.5556
+
+
+def test_expansion_failure_degrades_to_the_plain_chunk(chroma, db_dir, client_factory, embeddings):
+    db_dir.mkdir()
+    client_factory.return_value.get_collection.return_value.count.return_value = 3
+    store = _store_with_page()
+    store.get.side_effect = ValueError("this store cannot get(where=...)")
+    chroma.return_value = store
+
+    hits = retrieve.retrieve("q", k=4, chunk_size=1200, neighbour_radius=1)
+
+    assert hits[0]["text"] == "MECHANISM chunk"
+    assert hits[0]["distance"] == 0.5556
+
+
+def test_expansion_never_changes_the_gate_decision(monkeypatch):
+    """A hit below MAX_DISTANCE must not become a refusal just because it was widened."""
+    import ask
+    widened = [{"text": "PREMISE + MECHANISM", "title": "HyDE", "page": 4,
+                "paper_id": "2212.10496", "source_url": "u", "distance": 0.5556}]
+    monkeypatch.setattr(ask, "retrieve", Mock(return_value=widened))
+    monkeypatch.setattr(ask, "generate", Mock(return_value="grounded answer"))
+
+    result = ask.answer("q", 1200, neighbour_radius=1)
+
+    assert result["gate_refused"] is False
+    assert result["neighbour_radius"] == 1

@@ -87,10 +87,12 @@ def build_messages(question: str, hits: list,
 
 
 def answer(question: str, chunk_size: int, k: int = config.TOP_K,
-           *, prompt_version: str = DEFAULT_PROMPT_VERSION) -> dict:
+           *, prompt_version: str = DEFAULT_PROMPT_VERSION,
+           neighbour_radius: int = 0) -> dict:
     if prompt_version not in PROMPTS:
         raise ValueError(f"Unknown prompt version: {prompt_version}")
-    hits = retrieve(question, k=k, chunk_size=chunk_size)
+    hits = retrieve(question, k=k, chunk_size=chunk_size,
+                    neighbour_radius=neighbour_radius)
     # Same rule and threshold as the baseline; generation and gating are distinct.
     gate_refused = not hits or hits[0]["distance"] > config.MAX_DISTANCE
     text = NOT_FOUND if gate_refused else generate(
@@ -105,6 +107,7 @@ def answer(question: str, chunk_size: int, k: int = config.TOP_K,
         "generator_exact_refusal": not gate_refused and exact_refusal,
         "exact_refusal": exact_refusal,
         "prompt_version": prompt_version,
+        "neighbour_radius": neighbour_radius,
     }
 
 

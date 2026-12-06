@@ -72,7 +72,8 @@ def test_new_output_manifest_and_no_reference_leak(monkeypatch, tmp_path):
     assert records[1]["manual_judgment"] is None
     assert records[1]["expected_answer"] == "REFERENCE_NOT_FOR_MODEL"
     generator.assert_called_once_with(selected[0]["question"], chunk_size=1200,
-                                      k=4, prompt_version="evidence_v2")
+                                      k=4, prompt_version="evidence_v2",
+                                      neighbour_radius=0)
     assert "REFERENCE_NOT_FOR_MODEL" not in repr(generator.call_args)
 
 

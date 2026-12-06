@@ -89,7 +89,7 @@ def digest(value):
 
 
 def build_run_config(questions, dataset_bytes, *, prompt_version, chunk_size, k,
-                     seed, selection):
+                     seed, selection, neighbour_radius=0):
     return {
         "schema_version": 2,
         "model": MODEL_NAME,
@@ -98,6 +98,7 @@ def build_run_config(questions, dataset_bytes, *, prompt_version, chunk_size, k,
         "chunk_size": chunk_size,
         "configured_overlap": config.CHUNK_OVERLAP,
         "k": k,
+        "neighbour_radius": neighbour_radius,
         "max_distance": config.MAX_DISTANCE,
         "prompt_version": prompt_version,
         "prompt_sha256": digest([SYSTEM_PROMPTS[prompt_version], HUMAN_TEMPLATE]),
@@ -212,6 +213,7 @@ def run_evaluation(questions, output_path, run_config, *, resume=False, pause=0.
                 result = answer(
                     item["question"], chunk_size=run_config["chunk_size"],
                     k=run_config["k"], prompt_version=run_config["prompt_version"],
+                    neighbour_radius=run_config.get("neighbour_radius", 0),
                 )
                 record.update(result)
                 record["status"] = "success"
@@ -244,6 +246,9 @@ def build_parser():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--chunk", type=int, default=config.DEFAULT_CHUNK_SIZE)
     parser.add_argument("--k", type=int, default=config.TOP_K)
+    parser.add_argument("--neighbour-radius", type=int, default=0, dest="neighbour_radius",
+                        help="Widen each hit to N neighbouring chunks on the same page "
+                             "(0 = off). Gate still uses the hit's own distance.")
     parser.add_argument("--output", type=Path, help="New JSONL output; default answer_evaluation_<prompt>.jsonl.")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Print selection/settings; no retrieval, generation, or output write.")
@@ -269,6 +274,7 @@ def main():
         settings = build_run_config(
             questions, dataset_bytes, prompt_version=args.prompt, chunk_size=args.chunk,
             k=args.k, seed=args.seed, selection=selection,
+            neighbour_radius=args.neighbour_radius,
         )
         if args.dry_run:
             print(json.dumps(settings, indent=2))
