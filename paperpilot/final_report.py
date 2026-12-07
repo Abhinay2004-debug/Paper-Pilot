@@ -55,27 +55,38 @@ def hit_at(r, n):
     return (r.get("hits") or [])[:n]
 
 
-def relevant(kind, r, evidence):
+def relevant(kind, r, evidence, questions):
+    """Score hits under one of three relevance rules.
+
+    `evidence` (pilot_evidence.json) only covers the hand-verified questions and
+    is required for the page rule. The paper and lenient rules do not need it -
+    they take the question's own paper_id and expected answer from the dataset,
+    so they can be computed for all 120.
+    """
+    import re
     ev = evidence.get(r["id"])
+    meta = questions.get(r["id"], {})
+    target_paper = meta.get("paper_id") or (ev or {}).get("paper_id")
+    target_page = ((ev or {}).get("evidence") or {}).get("page")
+    target_answer = meta.get("expected_answer") or (ev or {}).get("expected_answer") or ""
+    answer_terms = terms(target_answer)
+
     rels = []
     for h in r.get("hits") or []:
+        same_paper = bool(target_paper) and h.get("paper_id") == target_paper
         if kind == "page":
-            ok = (ev and h.get("paper_id") == ev["paper_id"]
-                  and h.get("page") == ev["evidence"]["page"])
+            ok = (target_page is not None and same_paper
+                  and h.get("page") == target_page)
         elif kind == "paper":
-            ok = bool(ev and h.get("paper_id") == ev["paper_id"])
-        else:  # lenient: the original evaluate.py rule
-            if not ev or h.get("paper_id") != ev["paper_id"]:
+            ok = same_paper
+        else:  # lenient: the rule evaluate.py shipped
+            if not same_paper:
                 ok = False
             else:
-                import re
-                t = terms(ev["expected_answer"])
-                got = set(re.findall(r"[a-zA-Z0-9]+", (h.get("text") or "").lower()))
-                ok = len(t & got) >= 2
+                got = set(re.findall(r"[a-zA-Z0-9]+",
+                                     (h.get("text") or "").lower()))
+                ok = len(answer_terms & got) >= 2
         rels.append(1 if ok else 0)
-
-    if kind == "page" and not ev:
-        rels = [0] * len(rels)
     return rels
 
 
@@ -103,7 +114,7 @@ def bootstrap_ci(flags, rounds=4000, seed=7):
     return means[int(0.025 * rounds)], means[int(0.975 * rounds) - 1]
 
 
-def report(path, evidence):
+def report(path, evidence, questions):
     run, qs = load(path)
     qmap = latest(qs)
     ins = [r for r in qmap.values() if r.get("scope") == "in_scope"]
@@ -130,7 +141,7 @@ def report(path, evidence):
                   f"source={str(g('runtime_source_sha256'))[:12]}")
     print(f"  records  {len(qmap)} questions "
           f"({len(ins)} in-scope, {len(oos)} out-of-scope), "
-          f"{sum(1 for r in qmap.values() if r.get('status') != 'success')} errors")
+          f"{sum(1 for r in qmap.values() if r.get('status') == 'error')} errors")
 
     # ---- in-scope outcome (generation fields absent in a retrieval-only sweep)
     generated = [r for r in ins if "exact_refusal" in r]
@@ -169,7 +180,7 @@ def report(path, evidence):
     for kind, label in (("lenient", "right paper + 2 shared words"),
                         ("paper", "right paper only"),
                         ("page", "right paper AND evidence page")):
-        rels = [relevant(kind, r, evidence) for r in ins]
+        rels = [relevant(kind, r, evidence, questions) for r in ins]
         m = metrics(rels, 4)
         if m:
             print(f"    {label:<34s} {m['P']:>7.3f} {m['R']:>7.3f} "
@@ -178,7 +189,7 @@ def report(path, evidence):
     labelled = [r for r in ins if r["id"] in evidence]
     print(f"\n  page labels available: {len(labelled)}/{len(ins)} in-scope questions"
           f"{'  <- page metrics limited to these' if len(labelled) < len(ins) else ''}")
-    page_rels = [relevant("page", r, evidence) for r in labelled]
+    page_rels = [relevant("page", r, evidence, questions) for r in labelled]
     flags = [1.0 if any(r[:4]) else 0.0 for r in page_rels]
     if flags:
         lo, hi = bootstrap_ci(flags)
@@ -233,14 +244,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--evidence", default="pilot_evidence.json")
+    ap.add_argument("--questions", default="eval_questions.json")
     args = ap.parse_args()
 
     evidence = {q["id"]: q
                 for q in json.load(open(args.evidence, encoding="utf-8"))["questions"]}
 
+    questions = {q["id"]: q for q in
+                 json.load(open(args.questions, encoding="utf-8"))["questions"]}
+
     maps = {}
     for path in args.runs:
-        maps[path] = report(path, evidence)
+        maps[path] = report(path, evidence, questions)
 
     if len(maps) > 1:
         print("\n" + "=" * 74)
