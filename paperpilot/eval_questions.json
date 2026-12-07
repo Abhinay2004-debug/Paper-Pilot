@@ -27,7 +27,11 @@
       "question": "What primary limitation of Recurrent Neural Networks (RNNs) does the Transformer architecture overcome?",
       "domain": "Model Architecture & Computation",
       "expected_answer": "Traditional RNNs compute sequential hidden representations along token positions t, creating an O(n) sequential operation constraint that prevents parallelization within training batches. The Transformer replaces recurrence entirely with multi-head self-attention, reducing maximum path lengths between arbitrary input/output positions to O(1) sequential operations and enabling massive GPU parallelization.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 2,
+        "quote": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
+      }
     },
     {
       "id": "Q2",
@@ -125,7 +129,7 @@
       "paper_title": "Attention Is All You Need",
       "question": "How does Multi-Head Attention prevent averaging from inhibiting attention to multiple representation subspaces simultaneously?",
       "domain": "Attention Mechanisms",
-      "expected_answer": "Rather than performing a single attention function with d_model-dimensional vectors, Multi-Head Attention linearly projects Q, K, and V h times with different learned projection matrices W_i^Q in R^d_model x d_k, W_i^K in R^d_model x d_k, and W_i^V in R^d_model x d_v. Attention is computed in parallel across each subspace, and the outputs are concatenated and projected using W^O in R^h d_v x d_model. 3. Bidirectional Pre-training & Representations (BERT) This section examines deep bidirectional language modeling principles from \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\" (Devlin et al., 2018).",
+      "expected_answer": "Rather than performing a single attention function with d_model-dimensional vectors, Multi-Head Attention linearly projects Q, K, and V h times with different learned projection matrices W_i^Q in R^d_model x d_k, W_i^K in R^d_model x d_k, and W_i^V in R^d_model x d_v. Attention is computed in parallel across each subspace, and the outputs are concatenated and projected using W^O in R^h d_v x d_model.",
       "verification_rationale": null
     },
     {
@@ -192,7 +196,11 @@
       "question": "How is BERT fine-tuned for extractive question answering on datasets like SQuAD v1.1?",
       "domain": "Task Adaptation / QA",
       "expected_answer": "The question is formatted as sentence A and the context passage as sentence B. A start vector S in R^H and an end vector E in R^H are learned. The probability that token i is the start of the answer span is P_i = e^S * T_isum_j e^S * T_j. The candidate span (i, j) with maximum score S * T_i + E * T_j subject to j i is predicted.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 6,
+        "quote": "We only introduce a start vector S ∈RH and an end vector E ∈RH during fine-tuning. The probability of word i being the start of the answer span is computed as a dot product between Ti and S followed by a softmax over all of the words in the paragraph"
+      }
     },
     {
       "id": "Q17",
@@ -235,7 +243,7 @@
       "paper_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "question": "What fine-tuning hyperparameters (learning rate, batch size, epochs) are recommended for downstream GLUE tasks?",
       "domain": "Hyperparameter Optimization",
-      "expected_answer": "Devlin et al. recommended: * Batch Size: 16 or 32 * Learning Rate (AdamW): 5e-5, 3e-5, or 2e-5 * Number of Epochs: 3 or 4 Fine-tuning was found to be highly efficient, taking 1 hour on a single Cloud TPU or a few hours on a GPU. 4. Sentence Embeddings & Siamese Architectures (Sentence-BERT) This section covers sentence-level semantic representations from \"Sentence-BERT: Sentence Embeddings using Siamese / Triplet Network Structures\" (Reimers & Gurevych, 2019).",
+      "expected_answer": "Devlin et al. recommended: * Batch Size: 16 or 32 * Learning Rate (AdamW): 5e-5, 3e-5, or 2e-5 * Number of Epochs: 3 or 4 Fine-tuning was found to be highly efficient, taking 1 hour on a single Cloud TPU or a few hours on a GPU.",
       "verification_rationale": null
     },
     {
@@ -291,7 +299,11 @@
       "question": "Why is the element-wise difference vector |u - v| critical when fine-tuning SBERT with the classification objective?",
       "domain": "Metric Learning",
       "expected_answer": "Ablation studies in SBERT revealed that |u - v| is the single most critical component in the input concatenation. The element-wise difference measures the dimensional distance between vectors u and v, forcing the siamese network to map semantically similar sentences close together and dissimilar sentences far apart in the embedding space.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 8,
+        "quote": "The element-wise difference measures the distance between the dimensions of the two sentence embeddings, ensuring that similar pairs are closer and dissimilar pairs are further apart."
+      }
     },
     {
       "id": "Q26",
@@ -345,7 +357,7 @@
       "paper_title": "Sentence-BERT: Sentence Embeddings using Siamese / Triplet Network Structures",
       "question": "What pooling strategy (MEAN, MAX, CLS) proved most robust when fine-tuning SBERT with a regression objective function on STS data?",
       "domain": "Pooling Strategies",
-      "expected_answer": "MEAN pooling (averaging all output contextualized token vectors) achieved the highest Spearman correlation. Under regression objectives, MAX pooling performed significantly worse than MEAN or [CLS], reversing findings from prior BiLSTM models like InferSent. 5. Dense Passage Retrieval (DPR) This section examines dense vector indexing and dual-encoder retrieval from \"Dense Passage Retrieval for Open-Domain Question Answering\" (Karpukhin et al., 2020).",
+      "expected_answer": "MEAN pooling (averaging all output contextualized token vectors) achieved the highest Spearman correlation. Under regression objectives, MAX pooling performed significantly worse than MEAN or [CLS], reversing findings from prior BiLSTM models like InferSent.",
       "verification_rationale": null
     },
     {
@@ -379,7 +391,11 @@
       "question": "How does the \"in-batch negatives\" training technique function in DPR?",
       "domain": "Training & Loss Functions",
       "expected_answer": "In a mini-batch of B questions, each paired with its gold positive passage, the matrix of similarity scores S = Q P^T in R^B x B is computed. For question i, passage i is treated as the positive example, and the remaining B-1 passages j i in the batch are treated as negative examples. This allows B^2 pairwise similarities to be reused in memory, optimizing negative log-likelihood loss over B instances efficiently.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 3,
+        "quote": "In this way, we reuse computation and effectively train on B 2 ( qi , pj ) question/passage pairs in each batch. Any ( qi , pj ) pair is a positive example when i = j, and negative otherwise."
+      }
     },
     {
       "id": "Q34",
@@ -455,7 +471,7 @@
       "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
       "question": "What happens when DPR is trained under distant supervision (when gold context passages are unavailable)?",
       "domain": "Weak Supervision",
-      "expected_answer": "In distant supervision, the top BM25 passage that contains the answer string is designated as the positive passage during training. DPR achieved 77.1% Top-20 accuracy under distant supervision on NQ, compared to 78.1% when trained on annotated gold passages, demonstrating high robustness. 6. Retrieval-Augmented Generation (RAG) Systems This section covers hybrid parametric/non-parametric sequence generation from \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" (Lewis et al., 2020).",
+      "expected_answer": "In distant supervision, the top BM25 passage that contains the answer string is designated as the positive passage during training. DPR achieved 77.1% Top-20 accuracy under distant supervision on NQ, compared to 78.1% when trained on annotated gold passages, demonstrating high robustness.",
       "verification_rationale": null
     },
     {
@@ -555,7 +571,11 @@
       "question": "What impact does increasing the number of retrieved documents k at test time have on RAG-Sequence vs RAG-Token?",
       "domain": "Context Window Scaling",
       "expected_answer": "For RAG-Sequence, increasing k up to 50 documents monotonically improves Exact Match performance on Open-Domain QA. For RAG-Token, performance peaks at k=10 documents, beyond which additional retrieved passages slightly degrade accuracy due to token-level posterior mixing.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 8,
+        "quote": "retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents."
+      }
     },
     {
       "id": "Q50",
@@ -565,7 +585,7 @@
       "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "question": "How does RAG compare to specialized pipeline systems on the FEVER fact verification benchmark?",
       "domain": "Fact Verification",
-      "expected_answer": "On 3-way FEVER claim classification, RAG-Token achieved 72.5% label accuracy without requiring domain-specific pipeline architectures or explicit intermediate retrieval supervision, reaching within 4.3% of top heavily-engineered pipeline baselines. 7. Multi-Step Reasoning & Chain-of-Thought Prompting This section covers emergent reasoning mechanisms in large language models from \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\" (Wei et al., 2022).",
+      "expected_answer": "On 3-way FEVER claim classification, RAG-Token achieved 72.5% label accuracy without requiring domain-specific pipeline architectures or explicit intermediate retrieval supervision, reaching within 4.3% of top heavily-engineered pipeline baselines.",
       "verification_rationale": null
     },
     {
@@ -577,7 +597,11 @@
       "question": "What is Chain-of-Thought (CoT) prompting, and how does it differ from standard few-shot prompting?",
       "domain": "Prompting Paradigms",
       "expected_answer": "Standard few-shot prompting provides context exemplars formatted as input, output pairs, asking the model to directly output the final answer. Chain-of-Thought prompting augments few-shot exemplars with intermediate natural language reasoning steps (rationales) input, chain-of-thought, output , guiding the model to decompose complex multi-step problems before generating the final answer.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 1,
+        "quote": "language models via a simple method called chain-of-thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting."
+      }
     },
     {
       "id": "Q52",
@@ -675,7 +699,7 @@
       "paper_title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
       "question": "Does Chain-of-Thought prompting require fine-tuning model parameters?",
       "domain": "In-Context Learning",
-      "expected_answer": "No. Chain-of-Thought prompting relies entirely on in-context learning via few-shot exemplar formatting at inference time. Model weights remain completely frozen, avoiding parameter updates or task-specific fine-tuning. 8. Interleaved Reasoning and Acting (ReAct) This section examines autonomous decision-making agents from \"ReAct: Synergizing Reasoning and Acting in Language Models\" (Yao et al., 2022).",
+      "expected_answer": "No. Chain-of-Thought prompting relies entirely on in-context learning via few-shot exemplar formatting at inference time. Model weights remain completely frozen, avoiding parameter updates or task-specific fine-tuning.",
       "verification_rationale": null
     },
     {
@@ -785,8 +809,12 @@
       "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "question": "Why are ReAct agent trajectories more human-interpretable and controllable than black-box LLM outputs?",
       "domain": "Interpretability & Safety",
-      "expected_answer": "ReAct explicitly exposes the model's internal thought process and chosen external actions at every step. Humans can inspect why an agent took an action, edit hallucinated thoughts mid-execution, or intervene in real-time to correct incorrect search terms. 9. Zero-Shot Dense Retrieval via HyDE This section examines zero-shot dense retrieval from \"Precise Zero-Shot Dense Retrieval without Relevance Labels\" (Gao et al., 2022).",
-      "verification_rationale": null
+      "expected_answer": "ReAct explicitly exposes the model's internal thought process and chosen external actions at every step. Humans can inspect why an agent took an action, edit hallucinated thoughts mid-execution, or intervene in real-time to correct incorrect search terms.",
+      "verification_rationale": null,
+      "evidence": {
+        "page": 4,
+        "quote": "ReAct promises an interpretable sequential decision making and reasoning process where humans can easily inspect reasoning and factual correctness. Moreover, humans can also control or correct the agent behavior on the go by thought editing"
+      }
     },
     {
       "id": "Q71",
@@ -819,7 +847,11 @@
       "question": "Why does HyDE work even when the generated hypothetical document contains factual errors or hallucinations?",
       "domain": "Representation Abstraction",
       "expected_answer": "The unsupervised contrastive document encoder f( * ) acts as a lossy compressor. It strips away specific false details and named entity hallucinations from the synthetic text d, preserving the underlying semantic structure and relevance patterns required to locate true documents in the index.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 2,
+        "quote": "we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding."
+      }
     },
     {
       "id": "Q74",
@@ -895,7 +927,7 @@
       "paper_title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
       "question": "How does HyDE differ conceptually from Generative Retrieval architectures (like DSI or SEAL)?",
       "domain": "Architectural Paradigms",
-      "expected_answer": "Generative Retrieval models (DSI, SEAL) train an LLM to directly generate real document IDs or substrings from parameters. HyDE uses standard MIPS vector indices without modifying document IDs; the LLM generates a synthetic document content text, which is mapped into a standard vector space. 10. Long Context & Positional Bias (\"Lost in the Middle\") This section covers context window utilization limits from \"Lost in the Middle: How Language Models Use Long Contexts\" (Liu et al., 2023 / 2307.03172.pdf).",
+      "expected_answer": "Generative Retrieval models (DSI, SEAL) train an LLM to directly generate real document IDs or substrings from parameters. HyDE uses standard MIPS vector indices without modifying document IDs; the LLM generates a synthetic document content text, which is mapped into a standard vector space.",
       "verification_rationale": null
     },
     {
@@ -929,7 +961,11 @@
       "question": "How does increasing context length (e.g. from 10 to 30 documents) affect performance when the target information is hidden in the middle?",
       "domain": "Context Scaling Dynamics",
       "expected_answer": "As total context length increases, performance on middle-located information degrades significantly further. In multi-document QA experiments, adding additional retrieved documents (even irrelevant ones) causes LLM accuracy to drop below closed-book (no-context) baselines when the answer is in the middle.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 5,
+        "quote": "Performance is highest when relevant information occurs at the very start or end of the context, and rapidly degrades when models must reason over information in the middle of their input context."
+      }
     },
     {
       "id": "Q84",
@@ -1005,7 +1041,7 @@
       "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
       "question": "Why does expanding context windows alone fail to solve knowledge-intensive reasoning tasks in RAG systems?",
       "domain": "Architectural Trade-offs",
-      "expected_answer": "Expanding context length increases noise, compute cost, and latency while exacerbating positional bias. Because models fail to attend effectively to middle tokens, feeding larger un-reranked document dumps reduces generation quality compared to feeding 3 to 5 highly relevant, precisely ordered passages. 11. Foundation Models, Fine-Tuning & Safety (Llama 2) This section examines pre-training, fine-tuning, and safety alignments from \"Llama 2: Open Foundation and Fine-Tuned Chat Models\" (Touvron et al., 2023 / 2307.09288.pdf).",
+      "expected_answer": "Expanding context length increases noise, compute cost, and latency while exacerbating positional bias. Because models fail to attend effectively to middle tokens, feeding larger un-reranked document dumps reduces generation quality compared to feeding 3 to 5 highly relevant, precisely ordered passages.",
       "verification_rationale": null
     },
     {
@@ -1094,7 +1130,11 @@
       "question": "What hardware and training compute were required to pre-train Llama 2 70B on 2 trillion tokens?",
       "domain": "Training Compute",
       "expected_answer": "Llama 2 70B was trained on Meta's Research SuperCluster and internal production clusters, both using NVIDIA A100s, for 1,720,320 GPU hours at a peak power capacity of 400W per device, emitting an estimated 291.42 tCO2eq (Table 2).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 7,
+        "quote": "Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency."
+      }
     },
     {
       "id": "Q99",
@@ -1115,7 +1155,7 @@
       "paper_title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
       "question": "How does Llama 2-Chat 70B perform against open-source and proprietary models on human evaluation benchmarks?",
       "domain": "Benchmark Performance",
-      "expected_answer": "On human evaluation benchmarks assessing helpfulness and safety across 4,000 prompts, Llama 2-Chat 70B performed comparably to ChatGPT (GPT-3.5) and significantly outperformed open-source models like MPT-30B-chat and Vicuna-33B. 12. Reference-Free RAG Evaluation (Ragas) This section examines automated evaluation metrics for RAG architectures from \"Ragas: Automated Evaluation of Retrieval Augmented Generation\" (Es et al., 2023 / 2309.15217.pdf).",
+      "expected_answer": "On human evaluation benchmarks assessing helpfulness and safety across 4,000 prompts, Llama 2-Chat 70B performed comparably to ChatGPT (GPT-3.5) and significantly outperformed open-source models like MPT-30B-chat and Vicuna-33B.",
       "verification_rationale": null
     },
     {
@@ -1182,7 +1222,11 @@
       "question": "What dataset was created by Es et al. to validate the alignment of Ragas metrics with human judgments?",
       "domain": "Validation Datasets",
       "expected_answer": "The authors created WikiEval, a human-annotated evaluation dataset containing question, context, answer, and reference quadruplets annotated for faithfulness, answer relevance, and context relevance across diverse domain topics.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 4,
+        "quote": "To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments."
+      }
     },
     {
       "id": "Q107",
@@ -1225,7 +1269,7 @@
       "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
       "question": "Can Ragas metrics be calculated when no reference gold answer is provided in production?",
       "domain": "Production Monitoring",
-      "expected_answer": "Yes. All three primary Ragas metrics (Faithfulness, Answer Relevance, and Context Relevance) are completely reference-free, requiring only the prompt question, retrieved context passages, and generated answer text. 13. Self-Reflective Retrieval-Augmented Generation (SELF-RAG) This section covers dynamic retrieval and self-critique mechanisms from \"SELF-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\" (Asai et al., 2023 / 2310.11511.pdf).",
+      "expected_answer": "Yes. All three primary Ragas metrics (Faithfulness, Answer Relevance, and Context Relevance) are completely reference-free, requiring only the prompt question, retrieved context passages, and generated answer text.",
       "verification_rationale": null
     },
     {
@@ -1325,7 +1369,11 @@
       "question": "What inference-time weights (w_{\\text{ISREL}}, w_{\\text{ISSUP}}, w_{\\text{ISUSE}}) are recommended by default in SELF-RAG?",
       "domain": "Critic Weight Parameters",
       "expected_answer": "As a default configuration SELF-RAG assigns the weight terms for ISREL, ISSUP and ISUSE values of 1.0, 1.0 and 0.5 respectively. The retrieval threshold is set to 0.2 for most tasks and to 0 for ALCE, where citation requirements demand more retrieval.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "evidence": {
+        "page": 7,
+        "quote": "As a default configuration, we assign the weight terms ISREL , ISSUP , ISUSE values of 1.0, 1.0 and 0.5, respectively."
+      }
     },
     {
       "id": "Q120",
@@ -1335,7 +1383,7 @@
       "paper_title": "SELF-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
       "question": "How does SELF-RAG compare to Toolformer in handling external API / knowledge access?",
       "domain": "Comparative Paradigms",
-      "expected_answer": "Toolformer pre-trains LMs to insert linear API call strings (e.g. Wikipedia search). SELF-RAG processes retrieved candidate passages in parallel during segment-level beam search, using explicit self-reflection tokens (ISREL, ISSUP) to critique factual grounding and output utility dynamically. 14. Out-of-Scope Benchmark Verification Suite This section contains 20 Out-of-Scope Questions across non-indexed domains (computer vision, hardware physics, molecular biology, macroeconomics, etc.). RAG systems should identify these inquiries as unanswerable from the notebook's research paper set.",
+      "expected_answer": "Toolformer pre-trains LMs to insert linear API call strings (e.g. Wikipedia search). SELF-RAG processes retrieved candidate passages in parallel during segment-level beam search, using explicit self-reflection tokens (ISREL, ISSUP) to critique factual grounding and output utility dynamically.",
       "verification_rationale": null
     },
     {
