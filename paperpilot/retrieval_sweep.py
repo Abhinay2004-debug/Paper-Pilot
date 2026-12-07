@@ -15,12 +15,32 @@ Usage
     python retrieval_sweep.py --limit 12 --output retrieval_12.jsonl     # smoke test
 """
 import argparse
+import hashlib
 import json
+import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 
 import config
 from retrieve import retrieve
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def digest(obj):
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def code_revision():
+    """Best-effort git revision; absence is not an error."""
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=BASE_DIR, capture_output=True,
+            text=True, timeout=5).stdout.strip() or None
+    except Exception:
+        return None
 
 
 def select(questions, args):
@@ -54,13 +74,33 @@ def main():
     data = json.load(open(args.questions, encoding="utf-8"))
     chosen = select(data["questions"], args)
 
+    # Same identity fields an evaluate_answers.py run carries, minus the ones
+    # that only make sense when a prompt is sent to a model.
+    with open(args.questions, "rb") as fh:
+        dataset_bytes = fh.read()
     run_config = {
-        "k": args.k,
+        "schema_version": 2,
+        "mode": "retrieval_only",
+        "embedding_model_configured": config.EMBED_MODEL,
         "chunk_size": args.chunk,
+        "configured_overlap": config.CHUNK_OVERLAP,
+        "k": args.k,
         "neighbour_radius": args.neighbour_radius,
         "max_distance": config.MAX_DISTANCE,
-        "mode": "retrieval_only",
+        "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
+        "runtime_source_sha256": digest({
+            name: hashlib.sha256(
+                open(os.path.join(BASE_DIR, name), "rb").read()).hexdigest()
+            for name in ("retrieve.py", "config.py", "chunking.py",
+                         "retrieval_sweep.py")
+        }),
+        "selection": "all" if args.all else ("limit" if args.limit else "subset"),
         "question_count": len(chosen),
+        "selected_question_ids": [q["id"] for q in chosen],
+        "prompt_version": None,
+        "prompt_sha256": None,
+        "index_note": "Uses existing local index; model/overlap identity was "
+                      "not stored by old ingestion.",
     }
 
     print(f"retrieval sweep: {len(chosen)} questions, k={args.k}, "
@@ -69,8 +109,9 @@ def main():
     with open(args.output, "w", encoding="utf-8") as out:
         out.write(json.dumps({
             "record_type": "run",
-            "run_id": f"retrieval-{datetime.now(timezone.utc).isoformat()}",
+            "run_id": digest(run_config),
             "created_at": datetime.now(timezone.utc).isoformat(),
+            "code_revision": code_revision(),
             "run_config": run_config,
         }) + "\n")
 

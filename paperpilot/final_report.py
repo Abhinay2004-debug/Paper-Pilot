@@ -112,13 +112,22 @@ def report(path, evidence):
     print("=" * 74)
     print(f"RUN  {path}")
     if run:
-        rc = run["run_config"]
-        print(f"  id       {run['run_id'][:16]}")
-        print(f"  created  {run.get('created_at', '')[:19]}")
-        print(f"  config   k={rc['k']} radius={rc['neighbour_radius']} "
-              f"prompt={rc['prompt_version']} max_distance={rc['max_distance']}")
-        print(f"  hashes   dataset={rc['dataset_sha256'][:12]} "
-              f"source={rc['runtime_source_sha256'][:12]}")
+        rc = run.get("run_config") or {}
+
+        def g(key, default="?"):
+            return rc.get(key, default)
+
+        print(f"  id       {str(run.get('run_id', '?'))[:16]}")
+        print(f"  created  {str(run.get('created_at', ''))[:19]}")
+        print(f"  config   k={g('k')} radius={g('neighbour_radius')} "
+              f"chunk={g('chunk_size')} max_distance={g('max_distance')}")
+        if g("prompt_version"):
+            print(f"  prompt   {g('prompt_version')}")
+        if g("mode"):
+            print(f"  mode     {g('mode')}")
+        if g("dataset_sha256"):
+            print(f"  hashes   dataset={g('dataset_sha256')[:12]} "
+                  f"source={str(g('runtime_source_sha256'))[:12]}")
     print(f"  records  {len(qmap)} questions "
           f"({len(ins)} in-scope, {len(oos)} out-of-scope), "
           f"{sum(1 for r in qmap.values() if r.get('status') != 'success')} errors")
@@ -134,7 +143,7 @@ def report(path, evidence):
               f"(no generation fields - abstention not measured here)")
 
     # ---- out-of-scope abstention
-    if oos:
+    if oos and any("exact_refusal" in r for r in oos):
         gate = [r["id"] for r in oos if r.get("gate_refused")]
         gen = [r["id"] for r in oos
                if not r.get("gate_refused") and r.get("exact_refusal")]
@@ -183,7 +192,7 @@ def report(path, evidence):
     print(f"    pages missed at @8: {missed8}")
 
     # ---- gate behaviour over the whole set (no labels needed)
-    allq = [r for r in qmap.values() if "hits" in r]
+    allq = [r for r in qmap.values() if r.get("hits")]
     scored = []
     for r in allq:
         d = [h["distance"] for h in (r.get("hits") or [])
