@@ -123,10 +123,15 @@ def report(path, evidence):
           f"({len(ins)} in-scope, {len(oos)} out-of-scope), "
           f"{sum(1 for r in qmap.values() if r.get('status') != 'success')} errors")
 
-    # ---- in-scope outcome
-    refused = sorted(r["id"] for r in ins if r.get("exact_refusal"))
-    print(f"\n  IN-SCOPE  answered {len(ins) - len(refused)}/{len(ins)}"
-          f"   refused {len(refused)}: {refused or 'none'}")
+    # ---- in-scope outcome (generation fields absent in a retrieval-only sweep)
+    generated = [r for r in ins if "exact_refusal" in r]
+    if generated:
+        refused = sorted(r["id"] for r in generated if r.get("exact_refusal"))
+        print(f"\n  IN-SCOPE  answered {len(generated) - len(refused)}/{len(generated)}"
+              f"   refused {len(refused)}: {refused or 'none'}")
+    else:
+        print(f"\n  IN-SCOPE  {len(ins)} questions, retrieval only "
+              f"(no generation fields - abstention not measured here)")
 
     # ---- out-of-scope abstention
     if oos:
@@ -161,18 +166,51 @@ def report(path, evidence):
             print(f"    {label:<34s} {m['P']:>7.3f} {m['R']:>7.3f} "
                   f"{m['MRR']:>7.3f} {m['nDCG']:>8.3f}")
 
-    page_rels = [relevant("page", r, evidence) for r in ins]
+    labelled = [r for r in ins if r["id"] in evidence]
+    print(f"\n  page labels available: {len(labelled)}/{len(ins)} in-scope questions"
+          f"{'  <- page metrics limited to these' if len(labelled) < len(ins) else ''}")
+    page_rels = [relevant("page", r, evidence) for r in labelled]
     flags = [1.0 if any(r[:4]) else 0.0 for r in page_rels]
     if flags:
         lo, hi = bootstrap_ci(flags)
         print(f"\n    page recall@4 = {sum(flags):.0f}/{len(flags)} = "
               f"{sum(flags)/len(flags):.3f}   95% CI {lo:.0%}-{hi:.0%}  (n={len(flags)})")
 
-    missed = [r["id"] for r, rel in zip(ins, page_rels) if not any(rel[:4])]
+    missed = [r["id"] for r, rel in zip(labelled, page_rels) if not any(rel[:4])]
     if missed:
         print(f"    pages missed at @4: {missed}")
-    missed8 = [r["id"] for r, rel in zip(ins, page_rels) if not any(rel)]
+    missed8 = [r["id"] for r, rel in zip(labelled, page_rels) if not any(rel)]
     print(f"    pages missed at @8: {missed8}")
+
+    # ---- gate behaviour over the whole set (no labels needed)
+    allq = [r for r in qmap.values() if "hits" in r]
+    scored = []
+    for r in allq:
+        d = [h["distance"] for h in (r.get("hits") or [])
+             if h.get("distance") is not None]
+        if d:
+            scored.append((r["scope"], min(d), r["id"]))
+    if scored:
+        cut = 0.62
+        print(f"\n  DISTANCE GATE  (threshold {cut})")
+        print(f"    {'scope':<12s} {'n':>4s} {'below cut':>10s} {'above cut':>10s} {'median d1':>10s}")
+        for scope in ("in_scope", "out_of_scope"):
+            grp = [(d, i) for (s_, d, i) in scored if s_ == scope]
+            if not grp:
+                continue
+            below = sum(1 for d, _ in grp if d <= cut)
+            med = statistics.median(d for d, _ in grp)
+            print(f"    {scope:<12s} {len(grp):>4d} {below:>10d} {len(grp) - below:>10d} {med:>10.3f}")
+        print(f"    {'cut':>12s} " + " ".join(f"{t:>6.2f}" for t in
+              (0.35, 0.40, 0.45, 0.50, 0.55, 0.62)))
+        thresholds = (0.35, 0.40, 0.45, 0.50, 0.55, 0.62)
+        errors = []
+        for t in thresholds:
+            err = sum(1 for s_, d, _ in scored
+                      if (s_ == "in_scope") != (d <= t))
+            errors.append(err)
+        print(f"    {'errors out of n':>12s} " + " ".join(f"{e:>6d}" for e in errors))
+        print("    (errors = in-scope refused + out-of-scope answered)")
 
     # ---- latency
     lat = [r.get("elapsed_seconds") or 0 for r in qmap.values()]
