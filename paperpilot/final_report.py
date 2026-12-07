@@ -180,7 +180,10 @@ def report(path, evidence, questions):
     for kind, label in (("lenient", "right paper + 2 shared words"),
                         ("paper", "right paper only"),
                         ("page", "right paper AND evidence page")):
-        rels = [relevant(kind, r, evidence, questions) for r in ins]
+        # The page rule can only be scored where a page label exists. Averaging
+        # it over unlabelled questions silently divides by 120 instead of 12.
+        pool = [r for r in ins if r["id"] in evidence] if kind == "page" else ins
+        rels = [relevant(kind, r, evidence, questions) for r in pool]
         m = metrics(rels, 4)
         if m:
             print(f"    {label:<34s} {m['P']:>7.3f} {m['R']:>7.3f} "
