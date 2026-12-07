@@ -59,11 +59,11 @@ out-of-scope), temperature 0, `k=8`, neighbour expansion on:
 
 | Measure | Value |
 | --- | --- |
-| In-scope answered correctly | 10 / 12 |
-| Out-of-scope correctly refused | 12 / 12 |
+| In-scope answered | 9 / 12 |
+| Out-of-scope refused | 12 / 12 |
 | Page-level recall@4 | 7 / 12 |
 
-Full detail, including the two remaining in-scope failures and the theories
+Full detail, including the three in-scope failures and the theories
 that were tested and rejected: [RESULTS.md](RESULTS.md).
 
 Two things worth knowing before quoting any number in this repo:

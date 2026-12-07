@@ -15,18 +15,20 @@ Everything below is computed from committed run files, not from notes:
 
 | Metric | Result |
 |---|---|
-| In-scope answered correctly | **10 / 12** |
-| In-scope refused | 2 (Q70, Q83) |
-| In-scope refused, evidence was retrieved | 2 (both) |
+| In-scope answered | **9 / 12** |
+| In-scope refused | 3 (Q70, Q83, Q119) |
+| In-scope refused despite the evidence being retrieved | 2 (Q70, Q83) |
+| In-scope refused because the page was never retrieved | 1 (Q119) |
 | Out-of-scope correctly refused | **12 / 12** |
 | Page-level recall@4 | 7 / 12 = 0.583 |
 | Page-level recall@8 | 7 / 12 = 0.583 |
 | Paper-level recall | 12 / 12 |
 
-The in-scope failures are **generation refusals, not retrieval failures**.
-For both Q70 and Q83 the answering sentence was inside the chunks handed to the
-model, at distances 0.4837 and 0.3809. Q83's 0.3809 is the closest match in
-the entire run.
+The three in-scope failures split by cause. **Q70 and Q83 are generation
+refusals**: the answering sentence was inside the chunks handed to the model, at
+distances 0.4837 and 0.3809, and Q83's 0.3809 is the closest match in the entire
+run. **Q119 is a retrieval failure**: the page that states the default critic
+weights was never returned at k=4 or k=8.
 
 ## Where retrieval actually stands
 
@@ -56,7 +58,7 @@ improved retrieval.
 | Q33 | 3 | correct |
 | Q49 | 8 | correct |
 | Q51 | 1 | answered; definition partially supported (see Known issues) |
-| Q70 | 4 | **refused — evidence was in context** (p10, 0.4837) |
+| Q70 | 4 | **refused — evidence was in context** (p10, 0.4837, rank 2) |
 | Q73 | 2 | correct |
 | Q83 | 5 | **refused — evidence was in context** (p5, 0.3809) |
 | Q98 | 7 | correct |
