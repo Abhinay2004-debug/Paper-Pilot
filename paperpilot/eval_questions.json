@@ -31,7 +31,8 @@
       "evidence": {
         "page": 2,
         "quote": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
-      }
+      },
+      "number": 1
     },
     {
       "id": "Q2",
@@ -42,7 +43,8 @@
       "question": "How is Scaled Dot-Product Attention mathematically defined in the Transformer paper?",
       "domain": "Mathematical Formulations",
       "expected_answer": "Scaled Dot-Product Attention is calculated as: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V where Q, K, and V represent Query, Key, and Value matrices, and d_k is the dimensionality of the keys. The scaling factor sqrt(d_k) prevents the dot products from growing excessively large for large values of d_k, which would push the softmax function into regions with extremely small gradients.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 2
     },
     {
       "id": "Q3",
@@ -53,7 +55,8 @@
       "question": "What are the specific architectural dimensions used in the Transformer base model (d_{\\text{model}}, N, h, d_k, d_v, d_{ff})?",
       "domain": "Architectural Hyperparameters",
       "expected_answer": "As specified by Vaswani et al., the Transformer base model contains N = 6 identical encoder and decoder layers. The model dimension is d_model = 512, with h = 8 parallel attention heads. The key/query and value dimensions for each head are set to d_k = d_v = d_model / h = 64. The position-wise feed-forward inner-layer dimension is d_ff = 2048.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 3
     },
     {
       "id": "Q4",
@@ -64,7 +67,8 @@
       "question": "Why are sinusoidal positional encodings added to token embeddings in the Transformer?",
       "domain": "Representation Engineering",
       "expected_answer": "Because the Transformer contains no recurrent or convolutional sub-layers, it lacks inherent awareness of token order. Sinusoidal positional encodings of dimension d_model using frequencies (pos/10000^2i/d_model) and (pos/10000^2i/d_model) are added directly to the input embeddings. This allows the model to learn relative position relationships and extrapolate to sequence lengths longer than those observed during training.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 4
     },
     {
       "id": "Q5",
@@ -75,7 +79,8 @@
       "question": "How does the decoder's self-attention mechanism differ from the encoder's self-attention mechanism in the Transformer?",
       "domain": "Decoding Mechanisms",
       "expected_answer": "The decoder modifies its self-attention sub-layer by applying a causality mask (setting subsequent position scores to - in fty prior to softmax). This prevents position i from attending to tokens at positions > i, preserving the autoregressive property during generation. Furthermore, the decoder inserts a second multi-head attention sub-layer that performs cross-attention over the final output representations of the encoder stack.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 5
     },
     {
       "id": "Q6",
@@ -86,7 +91,8 @@
       "question": "What computational complexity per layer separates self-attention from recurrent and convolutional layers for sequence length n and representation dimension d?",
       "domain": "Computational Complexity",
       "expected_answer": "Self-attention layers have a per-layer computational complexity of O(n^2 * d) with O(1) sequential operations. Recurrent layers require O(n * d^2) complexity with O(n) sequential operations. Convolutional layers with kernel size k require O(k * n * d^2) complexity with O(1) sequential operations. When sequence length n < d, self-attention is computationally faster than recurrent layers.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 6
     },
     {
       "id": "Q7",
@@ -97,7 +103,8 @@
       "question": "What learning rate schedule with warmup was introduced for optimizing the Transformer using the Adam optimizer?",
       "domain": "Training Dynamics",
       "expected_answer": "The Transformer was trained using the Adam optimizer (_1=0.9, _2=0.98, =10^-9) with a custom learning rate schedule that increases linearly for warmup_steps = 4000 and decreases proportionally to the inverse square root of the step number: lrate = d_model^-0.5 * min(step_num^-0.5, step_num * warmup_steps^-1.5)",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 7
     },
     {
       "id": "Q8",
@@ -108,7 +115,8 @@
       "question": "What dataset and tokenization method were used to establish the Transformer's state-of-the-art results in English-to-German machine translation?",
       "domain": "Empirical Benchmarks",
       "expected_answer": "Vaswani et al. evaluated on the WMT 2014 English-German dataset (4.5 million sentence pairs) tokenized using Byte-Pair Encoding (BPE) with a shared source-target vocabulary of approximately 37,000 tokens. The Transformer big model achieved 28.4 BLEU, outperforming prior ensemble models at a fraction of the training FLOP cost.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 8
     },
     {
       "id": "Q9",
@@ -119,7 +127,8 @@
       "question": "What sub-layer processing structure is applied to the output of every attention and feed-forward sub-layer in the Transformer?",
       "domain": "Normalization & Residuals",
       "expected_answer": "Each sub-layer utilizes a residual connection around the sub-layer function, followed by layer normalization. The mathematical formulation is LayerNorm(x + Sublayer(x)). Residual dropout with a rate of P_drop = 0.1 is applied to the output of each sub-layer before addition and normalization.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 9
     },
     {
       "id": "Q10",
@@ -130,7 +139,8 @@
       "question": "How does Multi-Head Attention prevent averaging from inhibiting attention to multiple representation subspaces simultaneously?",
       "domain": "Attention Mechanisms",
       "expected_answer": "Rather than performing a single attention function with d_model-dimensional vectors, Multi-Head Attention linearly projects Q, K, and V h times with different learned projection matrices W_i^Q in R^d_model x d_k, W_i^K in R^d_model x d_k, and W_i^V in R^d_model x d_v. Attention is computed in parallel across each subspace, and the outputs are concatenated and projected using W^O in R^h d_v x d_model.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 10
     },
     {
       "id": "Q11",
@@ -141,7 +151,8 @@
       "question": "How does BERT's pre-training objective differ fundamentally from unidirectional models like OpenAI GPT and feature-based models like ELMo?",
       "domain": "Pre-training Objectives",
       "expected_answer": "OpenAI GPT utilizes a left-to-right unidirectional Transformer where tokens can only attend to previous context. ELMo uses a shallow concatenation of independently trained left-to-right and right-to-left LSTMs. In contrast, BERT uses Masked Language Modeling (MLM) to enable deep bidirectional representation learning across all layers simultaneously.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 11
     },
     {
       "id": "Q12",
@@ -152,7 +163,8 @@
       "question": "What are the two primary unsupervised tasks used during BERT's pre-training phase?",
       "domain": "Pre-training Tasks",
       "expected_answer": "The two tasks are: 1. Masked Language Model (MLM): Randomly masking 15% of WordPiece input tokens and predicting the original vocabulary IDs for the masked positions. 2. Next Sentence Prediction (NSP): A binary classification task where the model predicts whether a sentence B logically follows sentence A (50% actual next sentences, 50% random corpus sentences).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 12
     },
     {
       "id": "Q13",
@@ -163,7 +175,8 @@
       "question": "What specific masking breakdown is used for the 15% selected tokens in BERT's MLM task to mitigate pre-training/fine-tuning mismatch?",
       "domain": "Pre-training Dynamics",
       "expected_answer": "For the 15% selected WordPiece tokens: * 80% of the time, the token is replaced with the special [MASK] token. * 10% of the time, the token is replaced with a random token from the vocabulary. * 10% of the time, the token remains unchanged (to bias the model towards actual observed tokens).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 13
     },
     {
       "id": "Q14",
@@ -174,7 +187,8 @@
       "question": "What are the architectural differences between \\text{BERT}_{\\text{BASE}} and \\text{BERT}_{\\text{LARGE}}?",
       "domain": "Model Dimensions",
       "expected_answer": "* BERT_BASE: L=12 Transformer blocks, H=768 hidden size, A=12 self-attention heads, total parameters = 110M. * BERT_LARGE: L=24 Transformer blocks, H=1024 hidden size, A=16 self-attention heads, total parameters = 340M.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 14
     },
     {
       "id": "Q15",
@@ -185,7 +199,8 @@
       "question": "How are input sentence pairs formatted into a single token sequence for BERT processing?",
       "domain": "Input Representation",
       "expected_answer": "Every input sequence starts with a special classification token ([CLS]). Sentence pairs (A, B) are concatenated into a single sequence separated by a special token ([SEP]). A learned Segment Embedding (E_A or E_B) is added to every token to designate sentence membership, along with Position Embeddings. Token, Segment, and Position embeddings are summed to form the final input representation.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 15
     },
     {
       "id": "Q16",
@@ -200,7 +215,8 @@
       "evidence": {
         "page": 6,
         "quote": "We only introduce a start vector S ∈RH and an end vector E ∈RH during fine-tuning. The probability of word i being the start of the answer span is computed as a dot product between Ti and S followed by a softmax over all of the words in the paragraph"
-      }
+      },
+      "number": 16
     },
     {
       "id": "Q17",
@@ -211,7 +227,8 @@
       "question": "How does BERT handle unanswerable questions when fine-tuned on SQuAD v2.0?",
       "domain": "Reading Comprehension / Null Spans",
       "expected_answer": "SQuAD v2.0 extends the task to include questions without answers in the passage. BERT treats unanswerable questions as having an answer span with start and end positions at the [CLS] token. The null-answer span score s_null = S * C + E * C is compared against the best non-null span score s_i,j; a non-null answer is predicted only if s_i,j > s_null + .",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 17
     },
     {
       "id": "Q18",
@@ -222,7 +239,8 @@
       "question": "What pre-training corpora were used to train BERT, and why was document-level text preferred over sentence-shuffled text?",
       "domain": "Pre-training Corpora",
       "expected_answer": "BERT was pre-trained on BooksCorpus (800M words) and English Wikipedia (2,500M words, text passages only). Document-level corpora were strictly required so the model could extract long contiguous text sequences for the Next Sentence Prediction (NSP) task and learn long-range coherence.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 18
     },
     {
       "id": "Q19",
@@ -233,7 +251,8 @@
       "question": "How does BERT perform under a feature-based approach compared to full parameter fine-tuning on Named Entity Recognition (CoNLL-2003)?",
       "domain": "Feature vs Fine-Tuning",
       "expected_answer": "Devlin et al. extracted fixed layer activations without fine-tuning BERT parameters and fed them into a 2-layer 768-dimensional BiLSTM. Concatenating the token representations from the top four hidden layers of BERT_LARGE achieved 96.1 F_1, which is only 0.3 F_1 behind end-to-end model fine-tuning (96.4 F_1), demonstrating BERT's strength as a feature extractor.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 19
     },
     {
       "id": "Q20",
@@ -244,7 +263,8 @@
       "question": "What fine-tuning hyperparameters (learning rate, batch size, epochs) are recommended for downstream GLUE tasks?",
       "domain": "Hyperparameter Optimization",
       "expected_answer": "Devlin et al. recommended: * Batch Size: 16 or 32 * Learning Rate (AdamW): 5e-5, 3e-5, or 2e-5 * Number of Epochs: 3 or 4 Fine-tuning was found to be highly efficient, taking 1 hour on a single Cloud TPU or a few hours on a GPU.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 20
     },
     {
       "id": "Q21",
@@ -255,7 +275,8 @@
       "question": "What computational bottleneck occurs when using standard BERT as a cross-encoder to find the most similar sentence pair among N=10,000 candidate sentences?",
       "domain": "Semantic Search Complexity",
       "expected_answer": "Standard BERT requires passing both sentences simultaneously through the cross-attention network. Finding the most similar pair among N=10,000 sentences requires N(N-1)/2 = 49,995,000 inference forward passes. On a V100 GPU, this takes approximately 65 hours, making it completely impractical for real-time semantic search or clustering.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 21
     },
     {
       "id": "Q22",
@@ -266,7 +287,8 @@
       "question": "How does Sentence-BERT (SBERT) restructure BERT to generate independent fixed-size sentence vectors?",
       "domain": "Network Architecture",
       "expected_answer": "SBERT uses siamese or triplet network structures with tied weights to process individual sentences independently. A pooling layer (such as MEAN pooling over token outputs) is applied to the output of BERT to derive a fixed-sized sentence embedding u in R^d. This allows sentence vectors to be pre-computed and stored for O(1) lookup and O(N) cosine-similarity comparison.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 22
     },
     {
       "id": "Q23",
@@ -277,7 +299,8 @@
       "question": "Why does taking the [CLS] token or raw token averaging directly from an un-finetuned BERT model yield poor sentence embeddings?",
       "domain": "Representation Pathology",
       "expected_answer": "Un-finetuned BERT token outputs or [CLS] representations were trained for token-level tasks and NSP, not for distance-correlated vector spaces. Reimers & Gurevych showed that raw [CLS] embeddings achieve an average Spearman correlation of only 29.19 on unsupervised STS tasks—significantly worse than simple average GloVe embeddings (61.32).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 23
     },
     {
       "id": "Q24",
@@ -288,7 +311,8 @@
       "question": "How is SBERT fine-tuned using the Classification Objective Function on NLI data?",
       "domain": "Objective Functions",
       "expected_answer": "Given sentence embeddings u and v, SBERT concatenates u, v, and the element-wise absolute difference |u - v|. The concatenated vector (u, v, |u - v|) in R^3d is multiplied by a trainable weight matrix W_t in R^3d x k and optimized using cross-entropy loss over k=3 NLI classes (entailment, neutral, contradiction): o = softmax(W_t(u, v, |u - v|))",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 24
     },
     {
       "id": "Q25",
@@ -303,7 +327,8 @@
       "evidence": {
         "page": 8,
         "quote": "The element-wise difference measures the distance between the dimensions of the two sentence embeddings, ensuring that similar pairs are closer and dissimilar pairs are further apart."
-      }
+      },
+      "number": 25
     },
     {
       "id": "Q26",
@@ -314,7 +339,8 @@
       "question": "How is the Triplet Objective Function formulated for SBERT training?",
       "domain": "Triplet Loss",
       "expected_answer": "Given an anchor sentence a, positive sentence p, and negative sentence n with embeddings s_a, s_p, s_n, the triplet loss minimizes: Loss = max(||s_a - s_p|| - ||s_a - s_n|| + , 0) where | * || is a distance metric (e.g., Euclidean distance) and is the margin (typically = 1.0) ensuring s_p is at least closer to s_a than s_n.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 26
     },
     {
       "id": "Q27",
@@ -325,7 +351,8 @@
       "question": "What smart batching strategy did SBERT implement to accelerate sentence embedding computation on GPUs?",
       "domain": "Systems Optimization",
       "expected_answer": "SBERT groups sentences of similar lengths together within mini-batches and pads each mini-batch only to the length of its longest element. This eliminates extraneous padding tokens across unevenly sized sentences, resulting in a 9% speedup over InferSent and 55% speedup over Universal Sentence Encoder.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 27
     },
     {
       "id": "Q28",
@@ -336,7 +363,8 @@
       "question": "What correlation metric is used to evaluate SBERT on Semantic Textual Similarity (STS) benchmarks, and why is Pearson correlation avoided?",
       "domain": "Evaluation Metrics",
       "expected_answer": "SBERT performance on STS tasks is evaluated using Spearman's rank correlation between the cosine similarity of predicted sentence vectors and human gold labels. Pearson correlation is avoided because it assumes linear relationships and is highly sensitive to non-linear rating distributions and outliers.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 28
     },
     {
       "id": "Q29",
@@ -347,7 +375,8 @@
       "question": "How much time does SBERT require to perform hierarchical clustering on 10,000 sentences compared to standard BERT?",
       "domain": "Empirical Efficiency",
       "expected_answer": "Standard BERT requires approximately 65 hours to evaluate all pairwise combinations for 10,000 sentences. SBERT pre-computes sentence vectors and performs clustering using vector operations in approximately 5 seconds while maintaining equivalent accuracy.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 29
     },
     {
       "id": "Q30",
@@ -358,7 +387,8 @@
       "question": "What pooling strategy (MEAN, MAX, CLS) proved most robust when fine-tuning SBERT with a regression objective function on STS data?",
       "domain": "Pooling Strategies",
       "expected_answer": "MEAN pooling (averaging all output contextualized token vectors) achieved the highest Spearman correlation. Under regression objectives, MAX pooling performed significantly worse than MEAN or [CLS], reversing findings from prior BiLSTM models like InferSent.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 30
     },
     {
       "id": "Q31",
@@ -369,7 +399,8 @@
       "question": "What is the fundamental operational difference between sparse retrieval systems (TF-IDF / BM25) and Dense Passage Retriever (DPR)?",
       "domain": "Sparse vs Dense Retrieval",
       "expected_answer": "BM25 represents questions and documents as high-dimensional sparse term-frequency vectors relying on exact lexical keyword matches. DPR maps questions and passages into continuous d-dimensional dense vector spaces using dual neural encoders (E_Q and E_P), capturing semantic relationships, synonyms, and paraphrases without exact token overlap.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 31
     },
     {
       "id": "Q32",
@@ -380,7 +411,8 @@
       "question": "How is passage retrieval scored in DPR during inference using Maximum Inner Product Search (MIPS)?",
       "domain": "Dense Retrieval Scoring",
       "expected_answer": "Given question q and passage p, similarity is calculated as the inner product of their dense embeddings: sim(q, p) = E_Q(q)^T E_P(p) Where E_Q and E_P are independent BERT-base encoders (d=768). Top-k passage retrieval is executed efficiently in sub-linear time across millions of passages using FAISS index structures.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 32
     },
     {
       "id": "Q33",
@@ -395,7 +427,8 @@
       "evidence": {
         "page": 3,
         "quote": "In this way, we reuse computation and effectively train on B 2 ( qi , pj ) question/passage pairs in each batch. Any ( qi , pj ) pair is a positive example when i = j, and negative otherwise."
-      }
+      },
+      "number": 33
     },
     {
       "id": "Q34",
@@ -406,7 +439,8 @@
       "question": "What additional \"hard negative\" passage types were tested in DPR to improve retrieval precision?",
       "domain": "Negative Sampling",
       "expected_answer": "DPR evaluated three negative passage sources: 1. Random passages from the corpus. 2. Top passages retrieved by BM25 that do not contain the answer string but have high lexical overlap (BM25 hard negatives). 3. Positive passages associated with other questions in the training batch. Adding a single BM25 hard negative per question yielded significant improvements in Top-20 retrieval accuracy.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 34
     },
     {
       "id": "Q35",
@@ -417,7 +451,8 @@
       "question": "How was the Wikipedia corpus pre-processed into retrieval units for DPR?",
       "domain": "Corpus Indexing",
       "expected_answer": "Using an English Wikipedia dump (Dec. 20, 2018), DrQA clean-text extraction was applied to remove tables, infoboxes, and disambiguation pages. Articles were split into disjoint, fixed-length blocks of 100 words, resulting in 21,015,324 text passages. Each passage was prepended with the article title and a [SEP] token.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 35
     },
     {
       "id": "Q36",
@@ -428,7 +463,8 @@
       "question": "How does DPR compare to BM25 on Natural Questions (NQ) for Top-20 passage retrieval accuracy?",
       "domain": "Empirical Benchmarks",
       "expected_answer": "On the Natural Questions test set, DPR achieved 78.4% Top-20 retrieval accuracy, strongly outperforming BM25, which achieved 59.1% Top-20 accuracy—an absolute improvement of 19.3 percentage points.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 36
     },
     {
       "id": "Q37",
@@ -439,7 +475,8 @@
       "question": "Why does DPR struggle on the SQuAD dataset relative to BM25?",
       "domain": "Retrieval Failure Analysis",
       "expected_answer": "SQuAD was constructed by annotators writing questions directly while viewing a specific short Wikipedia passage. This created high lexical overlap and entity-selection bias between questions and contexts. Sparse term-matching (BM25) excels under exact lexical overlap, whereas DPR's dense encoder was slightly penalized by SQuAD's localized passage distribution.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 37
     },
     {
       "id": "Q38",
@@ -450,7 +487,8 @@
       "question": "How does DPR integrate with a downstream neural reader model to form an end-to-end open-domain QA system?",
       "domain": "End-to-End QA Pipelines",
       "expected_answer": "DPR retrieves the top-k candidate passages (typically k=100). A BERT-based Reader cross-encoder processes the question and candidate passages to assign a passage selection score P_selected(i) and extract answer start/end spans P_start,i(s) * P_end,i(t). The answer span with the highest joint selection and span score is selected.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 38
     },
     {
       "id": "Q39",
@@ -461,7 +499,8 @@
       "question": "What query throughput (questions per second) does DPR achieve using FAISS CPU indexing compared to Lucene BM25?",
       "domain": "Systems Throughput",
       "expected_answer": "Utilizing an in-memory FAISS HNSW index on a Intel Xeon CPU server, DPR processed 995.0 questions per second returning top-100 passages. In contrast, Java Lucene BM25 processed 23.7 questions per second per CPU thread.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 39
     },
     {
       "id": "Q40",
@@ -472,7 +511,8 @@
       "question": "What happens when DPR is trained under distant supervision (when gold context passages are unavailable)?",
       "domain": "Weak Supervision",
       "expected_answer": "In distant supervision, the top BM25 passage that contains the answer string is designated as the positive passage during training. DPR achieved 77.1% Top-20 accuracy under distant supervision on NQ, compared to 78.1% when trained on annotated gold passages, demonstrating high robustness.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 40
     },
     {
       "id": "Q41",
@@ -483,7 +523,8 @@
       "question": "How do RAG models combine parametric memory and non-parametric memory?",
       "domain": "Hybrid Architecture",
       "expected_answer": "RAG combines: * Parametric Memory: A pre-trained seq2seq generator (BART-large, 400M parameters) storing latent world knowledge. * Non-Parametric Memory: A dense vector index of 21M Wikipedia passage chunks (indexed with FAISS) accessed via a pre-trained DPR neural retriever (E_Q and E_D).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 41
     },
     {
       "id": "Q42",
@@ -494,7 +535,8 @@
       "question": "What is the mathematical formulation of RAG-Sequence vs. RAG-Token?",
       "domain": "Latent Variable Marginalization",
       "expected_answer": "* RAG-Sequence: Uses the same retrieved passage z to generate the entire target sequence y: p_RAG-Sequence(y|x) = sum_z in top-k(p( * |x)) p_(z|x) _i=1^N p_(y_i|x, z, y_1:i-1) * RAG-Token: Marginalizes over different retrieved passages z for each generated token y_i: p_RAG-Token(y|x) = _i=1^N sum_z in top-k(p( * |x)) p_(z|x) p_(y_i|x, z, y_1:i-1)",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 42
     },
     {
       "id": "Q43",
@@ -505,7 +547,8 @@
       "question": "How are parameters updated during RAG fine-tuning, and why is the document encoder E_D kept fixed?",
       "domain": "End-to-End Fine-Tuning",
       "expected_answer": "RAG fine-tunes the query encoder BERT_q parameters and the BART generator parameters end-to-end without direct retrieval supervision by minimizing negative marginal log-likelihood. The document encoder BERT_d (and its FAISS index) is kept fixed because updating E_D would require asynchronously re-indexing the entire 21M document corpus during training gradient steps.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 43
     },
     {
       "id": "Q44",
@@ -516,7 +559,8 @@
       "question": "How does decoding operate in RAG-Token vs RAG-Sequence during testing?",
       "domain": "Decoding Algorithms",
       "expected_answer": "* RAG-Token: Transition probabilities p'_(y_i|x, y_1:i-1) = sum_z p_(z|x) p_(y_i|x, z, y_1:i-1) are plugged directly into a standard autoregressive beam decoder. * RAG-Sequence: Runs beam search independently for each document z, then executes \"Thorough Decoding\" (calculating forward pass marginals for candidate hypotheses across all beams) or \"Fast Decoding\" (approximating p_(y|x, z_i) 0 for ungenerated beams).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 44
     },
     {
       "id": "Q45",
@@ -527,7 +571,8 @@
       "question": "How does RAG perform on open-domain Natural Questions (NQ) compared to parametric-only models like T5-11B?",
       "domain": "Empirical Results",
       "expected_answer": "RAG-Sequence achieved 44.5 Exact Match (EM) on Natural Questions, outperforming the parametric-only T5-11B model (34.5 EM) and T5-11B+SSM (36.6 EM), despite RAG having significantly fewer trainable parameters (~1.2B overall vs 11B).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 45
     },
     {
       "id": "Q46",
@@ -538,7 +583,8 @@
       "question": "What phenomenon occurs during Jeopardy question generation where RAG-Token dynamically switches document posteriors mid-generation?",
       "domain": "Dynamic Attention Analysis",
       "expected_answer": "On composite queries (e.g. prompt \"Hemingway\"), RAG-Token retrieves multiple documents. When generating the title \"The Sun Also Rises\", the posterior probability p(z|x) spikes for document 2. When generating \"A Farewell to Arms\", p(z|x) shifts to document 1. After the first token of a book title is produced, the document posterior flattens, indicating the generator uses parametric memory to complete familiar titles.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 46
     },
     {
       "id": "Q47",
@@ -549,7 +595,8 @@
       "question": "What is \"Index Hot-Swapping\" in RAG, and how was it demonstrated experimentally?",
       "domain": "Knowledge Updatability",
       "expected_answer": "Index hot-swapping replaces the non-parametric FAISS index at test time without retraining model parameters. Lewis et al. swapped a 2016 Wikipedia index with a 2018 Wikipedia index to answer questions about 82 world leaders who changed roles between 2016 and 2018. RAG answered 70% correctly using the 2016 index for 2016 leaders and 68% using the 2018 index for 2018 leaders, whereas mismatched indices scored <20%.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 47
     },
     {
       "id": "Q48",
@@ -560,7 +607,8 @@
       "question": "How does RAG perform when generating answers for queries where the correct answer string is absent from all top-k retrieved passages?",
       "domain": "Parametric Fallback",
       "expected_answer": "On Natural Questions where the gold answer was absent from all top-k retrieved documents, extractive models (like DPR+Reader) score 0% EM. RAG achieved 11.8% EM accuracy, relying on its parametric BART generator to synthesize correct answers from latent weights.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 48
     },
     {
       "id": "Q49",
@@ -575,7 +623,8 @@
       "evidence": {
         "page": 8,
         "quote": "retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents."
-      }
+      },
+      "number": 49
     },
     {
       "id": "Q50",
@@ -586,7 +635,8 @@
       "question": "How does RAG compare to specialized pipeline systems on the FEVER fact verification benchmark?",
       "domain": "Fact Verification",
       "expected_answer": "On 3-way FEVER claim classification, RAG-Token achieved 72.5% label accuracy without requiring domain-specific pipeline architectures or explicit intermediate retrieval supervision, reaching within 4.3% of top heavily-engineered pipeline baselines.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 50
     },
     {
       "id": "Q51",
@@ -601,7 +651,8 @@
       "evidence": {
         "page": 1,
         "quote": "language models via a simple method called chain-of-thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting."
-      }
+      },
+      "number": 51
     },
     {
       "id": "Q52",
@@ -612,7 +663,8 @@
       "question": "On what scale of language models (parameter count) does Chain-of-Thought prompting emerge as an effective capability?",
       "domain": "Emergent Model Scaling",
       "expected_answer": "CoT prompting is an emergent capability that provides minimal or negative performance benefits on small models (<10B parameters). Strong performance gains emerge primarily in large-scale language models containing ~ 100B+ parameters (such as PaLM 540B, GPT-3 175B, and LaMDA 137B).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 52
     },
     {
       "id": "Q53",
@@ -623,7 +675,8 @@
       "question": "What solve rate improvement did PaLM 540B achieve on the GSM8K math word problem benchmark when switching from standard prompting to CoT prompting?",
       "domain": "Mathematical Reasoning",
       "expected_answer": "On the GSM8K benchmark of multi-step grade school math problems, standard prompting with PaLM 540B achieved a 17.9% solve rate. Applying Chain-of-Thought prompting increased the solve rate to 56.9% (and up to 58.1% with self-consistency), setting a new state-of-the-art that surpassed fine-tuned GPT-3 models with verifiers.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 53
     },
     {
       "id": "Q54",
@@ -634,7 +687,8 @@
       "question": "What three distinct problem domains were evaluated in the Chain-of-Thought paper?",
       "domain": "Evaluation Tasks",
       "expected_answer": "1. Arithmetic Reasoning: GSM8K, SVAMP, ASDiv, AQuA, and MAWPS math word problems. 2. Commonsense Reasoning: Date Understanding, Sports Understanding, Coin Flip, and StrategyQA. 3. Symbolic Reasoning: Last Letter Concatenation and Coin Flip tracking.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 54
     },
     {
       "id": "Q55",
@@ -645,7 +699,8 @@
       "question": "How does CoT prompting assist in symbolic reasoning tasks like \"Last Letter Concatenation\"?",
       "domain": "Symbolic Operations",
       "expected_answer": "In last letter concatenation (e.g. input \"Amy, Brown\"), standard prompting asks for \"yn\" directly, which models fail at for out-of-domain length sequences. CoT prompting explicitly formats intermediate steps (\"The last letter of Amy is y. The last letter of Brown is n. Concatenating them gives yn.\"), allowing models to generalize to 4-word and 5-word inputs successfully.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 55
     },
     {
       "id": "Q56",
@@ -656,7 +711,8 @@
       "question": "What ablation experiments were conducted in the CoT paper to verify that rationale generation—not just extra computation time—drives performance?",
       "domain": "Mechanistic Ablations",
       "expected_answer": "Wei et al. tested three prompt variants: 1. Equation-only: Providing math formulas without natural language explanation. 2. Variable-computation-only: Inserting dots/padding tokens equal to computation length before the answer. 3. Post-answer CoT: Placing the rationale after the final answer. All variants performed significantly worse than standard CoT, proving that natural language step-by-step rationales are essential.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 56
     },
     {
       "id": "Q57",
@@ -667,7 +723,8 @@
       "question": "How does model performance scale when testing CoT prompting across LaMDA model sizes (420M to 137B)?",
       "domain": "Model Scaling Curves",
       "expected_answer": "On GSM8K, LaMDA 420M, 2B, and 8B achieved <5% solve rates under both standard and CoT prompting. Performance increased slightly at LaMDA 68B (18.8% CoT) and jumped to 37.5% CoT at LaMDA 137B, demonstrating a non-linear performance scaling curve.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 57
     },
     {
       "id": "Q58",
@@ -678,7 +735,8 @@
       "question": "Why is Chain-of-Thought prompting particularly effective for multi-step arithmetic word problems?",
       "domain": "Task Decomposition",
       "expected_answer": "Multi-step arithmetic requires sequential operations (addition, multiplication, tracking intermediate totals). CoT prompting allocates additional decoder output tokens to express intermediate working memory, allowing attention layers to condition subsequent calculations on previously verified numerical steps.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 58
     },
     {
       "id": "Q59",
@@ -689,7 +747,8 @@
       "question": "How does CoT prompting perform on the SVAMP and MAWPS benchmark datasets when evaluated using Codex and GPT-3 175B?",
       "domain": "Benchmark Accuracy",
       "expected_answer": "On SVAMP, Codex with CoT achieved 76.4% accuracy (vs 69.9% standard). On MAWPS, Codex with CoT achieved 92.6% accuracy (vs 78.7% standard), demonstrating widespread generalization across distinct math datasets.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 59
     },
     {
       "id": "Q60",
@@ -700,7 +759,8 @@
       "question": "Does Chain-of-Thought prompting require fine-tuning model parameters?",
       "domain": "In-Context Learning",
       "expected_answer": "No. Chain-of-Thought prompting relies entirely on in-context learning via few-shot exemplar formatting at inference time. Model weights remain completely frozen, avoiding parameter updates or task-specific fine-tuning.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 60
     },
     {
       "id": "Q61",
@@ -711,7 +771,8 @@
       "question": "What is the core paradigm of ReAct, and how does it integrate reasoning and acting?",
       "domain": "Agent Frameworks",
       "expected_answer": "ReAct prompts large language models to generate interleaved free-form text thoughts (reasoning) and execution actions (acting) in a task-solving loop: Thought_t Action_t Observation_t. Thoughts update internal working memory, plan next steps, and extract key facts, while actions query external environments (e.g., search web APIs) to gather real-time observations.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 61
     },
     {
       "id": "Q62",
@@ -722,7 +783,8 @@
       "question": "What limitations of reasoning-only (CoT) and acting-only (WebGPT / Act) methods does ReAct overcome?",
       "domain": "Paradigm Comparison",
       "expected_answer": "* Reasoning-only (CoT): Suffers from fact hallucination and error propagation because it cannot query external environments to verify facts. * Acting-only: Lacks high-level goal decomposition, task planning, and working memory, leading to infinite search loops and high step failure rates. ReAct combines both: thoughts guide action selection, and environment observations anchor reasoning in fact.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 62
     },
     {
       "id": "Q63",
@@ -733,7 +795,8 @@
       "question": "What action primitives were defined for ReAct on multi-hop question answering benchmarks like HotpotQA?",
       "domain": "Environmental Actions",
       "expected_answer": "ReAct utilized three Wikipedia API action primitives: 1. Search[entity]: Searches for the Wikipedia page of entity and returns the first passage. 2. Lookup[string]: Searches for the next occurrence of string within the currently open Wikipedia page. 3. Finish[answer]: Outputs the final answer and terminates the task loop.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 63
     },
     {
       "id": "Q64",
@@ -744,7 +807,8 @@
       "question": "How does ReAct perform on HotpotQA under few-shot prompting compared to standard CoT prompting?",
       "domain": "Multi-Hop QA Results",
       "expected_answer": "On HotpotQA (multi-hop QA), standard CoT achieved 29.4% accuracy but suffered from a 56% hallucination rate on incorrect answers. ReAct achieved higher factual grounding with a 14% hallucination rate, and combining ReAct + CoT (via method switching) achieved 35.1% accuracy.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 64
     },
     {
       "id": "Q65",
@@ -755,7 +819,8 @@
       "question": "How does ReAct perform on interactive decision-making environments like ALFWorld and WebShop?",
       "domain": "Interactive Decision Making",
       "expected_answer": "* ALFWorld (text-based game): ReAct achieved a 71% success rate, outperforming Act-only baselines (45%) by decomposing complex multi-room object placement tasks into sub-goals. * WebShop (e-commerce search/buy): ReAct achieved a 40.0 score / 66.6% success rate, outperforming imitation learning baselines.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 65
     },
     {
       "id": "Q66",
@@ -766,7 +831,8 @@
       "question": "What is \"Thought-Action-Observation\" tracing in ReAct execution?",
       "domain": "Execution Traces",
       "expected_answer": "A ReAct trace alternates sequentially: * Thought 1: \"I need to search for Arthur's Magazine and find its start date.\" * Action 1: Search[Arthur's Magazine] * Observation 1: \"Arthur's Magazine was an American literary magazine published in Philadelphia...\" * Thought 2: \"Arthur's Magazine was published in Philadelphia. Now I need to search when First Bank was built there.\" This explicit trace makes model decision-making transparent and human-interpretable.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 66
     },
     {
       "id": "Q67",
@@ -777,7 +843,8 @@
       "question": "How does ReAct perform when fine-tuned on training trajectories generated by PaLM 62B?",
       "domain": "Agent Fine-Tuning",
       "expected_answer": "Fine-tuning PaLM 62B on 3,000 successful ReAct traces boosted HotpotQA accuracy from 25.7% (few-shot) to 42.1%, outperforming standard fine-tuned baselines and proving that ReAct reasoning traces provide strong supervision for model training.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 67
     },
     {
       "id": "Q68",
@@ -788,7 +855,8 @@
       "question": "What failure modes occur in ReAct during HotpotQA retrieval?",
       "domain": "Error Analysis",
       "expected_answer": "Yao et al. identified two main failure modes: 1. Search return failure: The external search API fails to retrieve the target entity page due to spelling variations or missing Wikipedia entries. 2. Reasoning loop: The model gets stuck repeatedly executing search/lookup actions without updating its thought state.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 68
     },
     {
       "id": "Q69",
@@ -799,7 +867,8 @@
       "question": "How does ReAct+CoT method combination operate during test-time inference?",
       "domain": "Ensemble Strategies",
       "expected_answer": "ReAct+CoT falls back to ReAct when CoT fails or uses ReAct to retrieve evidence followed by CoT to synthesize the final answer. If ReAct fails to find a document within N steps, the agent switches to internal CoT generation to maintain high task completion rates.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 69
     },
     {
       "id": "Q70",
@@ -814,7 +883,8 @@
       "evidence": {
         "page": 4,
         "quote": "ReAct promises an interpretable sequential decision making and reasoning process where humans can easily inspect reasoning and factual correctness. Moreover, humans can also control or correct the agent behavior on the go by thought editing"
-      }
+      },
+      "number": 70
     },
     {
       "id": "Q71",
@@ -825,7 +895,8 @@
       "question": "What core challenge in zero-shot dense retrieval does Hypothetical Document Embeddings (HyDE) address?",
       "domain": "Zero-Shot Retrieval",
       "expected_answer": "Supervised dense retrievers require tens of thousands of annotated query-document relevance pairs (e.g. MS-MARCO) to learn distance metrics. In unseen domains without relevance labels, standard query encoders fail to map short, instruction-based queries into the document embedding space. HyDE eliminates the need for relevance labels entirely.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 71
     },
     {
       "id": "Q72",
@@ -836,7 +907,8 @@
       "question": "What two-stage architecture does HyDE use to execute zero-shot dense retrieval?",
       "domain": "HyDE Pipeline",
       "expected_answer": "1. Generative Stage: An instruction-following LLM (InstructLM, e.g. InstructGPT) takes the raw query q and generates a synthetic, hypothetical document d that answers the query. 2. Encoding Stage: An unsupervised contrastive document encoder (e.g. Contriever) encodes d into vector f(d), filtering out hallucinated details while capturing relevance patterns to retrieve real documents via MIPS.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 72
     },
     {
       "id": "Q73",
@@ -851,7 +923,8 @@
       "evidence": {
         "page": 2,
         "quote": "we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding."
-      }
+      },
+      "number": 73
     },
     {
       "id": "Q74",
@@ -862,7 +935,8 @@
       "question": "What prompt instruction is used in HyDE to generate hypothetical documents for web search queries?",
       "domain": "Instruction Generation",
       "expected_answer": "For web search tasks (TREC DL19/DL20), HyDE uses the prompt instruction: \"Please write a passage to answer the question\" \"Question: [QUESTION]\" \"Passage:\"",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 74
     },
     {
       "id": "Q75",
@@ -873,7 +947,8 @@
       "question": "How does HyDE compute the final query vector \\hat{v}_q when sampling N hypothetical documents?",
       "domain": "Embedding Averaging",
       "expected_answer": "HyDE samples N hypothetical documents d_1, d_2, , d_N (typically N=8, temperature =0.7). The final query representation v_q is computed by averaging the document vectors: v_q = 1 / N sum_k=1^N f(d_k) This vector is then used for inner-product search against real document vectors f(d).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 75
     },
     {
       "id": "Q76",
@@ -884,7 +959,8 @@
       "question": "How does HyDE perform on TREC DL19 and DL20 compared to fully supervised dense retrievers like Contriever fine-tuned on MS-MARCO?",
       "domain": "Empirical Benchmarks",
       "expected_answer": "On TREC DL19, zero-shot HyDE achieved 0.722 MAP, outperforming unsupervised Contriever (0.596 MAP) and performing comparably to fully supervised Contriever fine-tuned on MS-MARCO (0.733 MAP), without ever seeing a single MS-MARCO training label.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 76
     },
     {
       "id": "Q77",
@@ -895,7 +971,8 @@
       "question": "On what six low-resource datasets from the BEIR benchmark was HyDE evaluated?",
       "domain": "Benchmark Transfer",
       "expected_answer": "HyDE was evaluated on BEIR datasets including SciFact (scientific claim verification), ArguAna (argument retrieval), TREC-COVID, BioASQ, FiQA (financial QA), and DBPedia. HyDE consistently outperformed fine-tuned dense retrieval baselines across diverse languages and domains.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 77
     },
     {
       "id": "Q78",
@@ -906,7 +983,8 @@
       "question": "How does HyDE perform on non-English retrieval tasks using mContriever?",
       "domain": "Multilingual Retrieval",
       "expected_answer": "Using text-davinci-003 to generate non-English hypothetical documents and mContriever as the encoder, HyDE achieved state-of-the-art zero-shot retrieval performance on Mr. TyDi (covering Swahili, Bengali, Japanese, Korean, Arabic, etc.), outperforming BM25 and zero-shot mContriever.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 78
     },
     {
       "id": "Q79",
@@ -917,7 +995,8 @@
       "question": "What is the primary computational cost trade-off when deploying HyDE in production?",
       "domain": "Systems Latency",
       "expected_answer": "HyDE adds an LLM inference generation pass (generating ~100 tokens with InstructGPT) before retrieval can execute. This increases query latency compared to direct dual-encoder retrieval, trading pre-retrieval LLM compute cost for zero-shot accuracy gains.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 79
     },
     {
       "id": "Q80",
@@ -928,7 +1007,8 @@
       "question": "How does HyDE differ conceptually from Generative Retrieval architectures (like DSI or SEAL)?",
       "domain": "Architectural Paradigms",
       "expected_answer": "Generative Retrieval models (DSI, SEAL) train an LLM to directly generate real document IDs or substrings from parameters. HyDE uses standard MIPS vector indices without modifying document IDs; the LLM generates a synthetic document content text, which is mapped into a standard vector space.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 80
     },
     {
       "id": "Q81",
@@ -939,7 +1019,8 @@
       "question": "What is the \"Lost in the Middle\" phenomenon in large language models?",
       "domain": "Context Positional Bias",
       "expected_answer": "The \"Lost in the Middle\" phenomenon describes a systematic positional bias where LLMs achieve high performance when relevant information is located at the very beginning (primacy effect) or very end (recency effect) of an input context, but suffer severe performance drops when relevant information is located in the middle of long multi-document contexts.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 81
     },
     {
       "id": "Q82",
@@ -950,7 +1031,8 @@
       "question": "What mathematical curve characterizes model accuracy as a function of relevant document position in long input contexts?",
       "domain": "Visual & Performance Curves",
       "expected_answer": "Model performance follows a distinct U-shaped curve. Accuracy peaks when the target document is at position 1 (top of context) or position K (bottom of context), and degrades to its lowest point when the target document is placed around position K/2.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 82
     },
     {
       "id": "Q83",
@@ -965,7 +1047,8 @@
       "evidence": {
         "page": 5,
         "quote": "Performance is highest when relevant information occurs at the very start or end of the context, and rapidly degrades when models must reason over information in the middle of their input context."
-      }
+      },
+      "number": 83
     },
     {
       "id": "Q84",
@@ -976,7 +1059,8 @@
       "question": "Do language models explicitly engineered for extended context windows (e.g. 16k to 32k tokens) overcome the \"Lost in the Middle\" bias?",
       "domain": "Extended-Context Models",
       "expected_answer": "No. Liu et al. tested models specifically marketed for long context windows (such as GPT-4-32k, Claude-1.3-100k, and MosaicML MPT-30B-Instruct). All models exhibited the same pronounced U-shaped accuracy degradation when relevant information was positioned in the middle of the context window.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 84
     },
     {
       "id": "Q85",
@@ -987,7 +1071,8 @@
       "question": "How does model architecture (decoder-only vs encoder-decoder) influence positional bias susceptibility?",
       "domain": "Architectural Robustness",
       "expected_answer": "* Decoder-only models (e.g. LLaMA, GPT-4) suffer severe U-shaped performance drops because autoregressive causal masking prevents tokens at position i from attending to subsequent tokens. * Encoder-decoder models (e.g. Flan-T5-XXL) utilize bidirectional self-attention over the entire input prompt, making them significantly more robust to position shifts, though performance still drops slightly in the middle.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 85
     },
     {
       "id": "Q86",
@@ -998,7 +1083,8 @@
       "question": "What simple prompting technique was shown to mitigate positional bias in decoder-only models during key-value retrieval tasks?",
       "domain": "Prompt Engineering Mitigations",
       "expected_answer": "Query-aware contextualization—placing the query prompt both before and after the long context documents—allows decoder-only models to contextualize document tokens with query awareness during the forward pass, significantly improving middle-document retrieval accuracy.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 86
     },
     {
       "id": "Q87",
@@ -1009,7 +1095,8 @@
       "question": "What psychological phenomenon in human memory is analogous to the \"Lost in the Middle\" effect?",
       "domain": "Cognitive Analogy",
       "expected_answer": "The effect mirrors the serial-position effect in cognitive psychology (Murdock, 1962), which identifies primacy and recency effects in human free-recall memory, where humans best recall items at the beginning and end of a list while forgetting middle items.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 87
     },
     {
       "id": "Q88",
@@ -1020,7 +1107,8 @@
       "question": "How does the performance of an extractive RAG pipeline degrade if a dense retriever places the gold passage at rank 10 out of 20 retrieved passages?",
       "domain": "RAG Pipeline Impact",
       "expected_answer": "Even if the retriever achieves 100% Top-20 recall by placing the gold passage at rank 10, the LLM generator's ability to extract the correct answer drops by 20% to 40% compared to when the gold passage is at rank 1, degrading end-to-end QA accuracy.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 88
     },
     {
       "id": "Q89",
@@ -1031,7 +1119,8 @@
       "question": "What benchmark tasks were used by Liu et al. to isolate and quantify positional bias?",
       "domain": "Benchmark Tasks",
       "expected_answer": "1. Multi-document Question Answering: Answering questions using 10 to 30 retrieved Wikipedia documents where 1 document contains the answer and K-1 are distractor documents. 2. Key-Value Retrieval: Synthetic tasks retrieving specific UUID values associated with 50-item key-value JSON structures placed in prompt contexts.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 89
     },
     {
       "id": "Q90",
@@ -1042,7 +1131,8 @@
       "question": "Why does expanding context windows alone fail to solve knowledge-intensive reasoning tasks in RAG systems?",
       "domain": "Architectural Trade-offs",
       "expected_answer": "Expanding context length increases noise, compute cost, and latency while exacerbating positional bias. Because models fail to attend effectively to middle tokens, feeding larger un-reranked document dumps reduces generation quality compared to feeding 3 to 5 highly relevant, precisely ordered passages.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 90
     },
     {
       "id": "Q91",
@@ -1053,7 +1143,8 @@
       "question": "What are the parameter sizes and training token counts for the Llama 2 model family?",
       "domain": "Model Scale",
       "expected_answer": "Llama 2 models were released in parameter sizes of 7B, 13B, and 70B (with 34B trained internally). All models were pre-trained on 2.0 trillion tokens of publicly available online data—a 40% increase over Llama 1.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 91
     },
     {
       "id": "Q92",
@@ -1064,7 +1155,8 @@
       "question": "What architectural modifications distinguish Llama 2 from standard Transformer designs?",
       "domain": "Model Architecture",
       "expected_answer": "Llama 2 incorporates: 1. Pre-normalization with RMSNorm: Applied to sub-layer inputs. 2. SwiGLU Activation Functions: Replacing standard ReLU in feed-forward layers. 3. Rotary Positional Embeddings (RoPE): Replacing absolute positional encodings. 4. Grouped-Query Attention (GQA): Applied to the 34B and 70B models to optimize KV cache memory during decoding. 5. Context Window Expansion: Context length increased from 2048 to 4096 tokens.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 92
     },
     {
       "id": "Q93",
@@ -1075,7 +1167,8 @@
       "question": "What is Grouped-Query Attention (GQA), and why was it implemented in Llama 2 70B?",
       "domain": "Attention Memory Optimization",
       "expected_answer": "Grouped-Query Attention partitions attention heads into 8 key-value head groups, sharing single Key and Value projections across multiple Query heads. This reduces the memory footprint of the KV cache during autoregressive inference, accelerating decoding speed and enabling larger batch sizes without sacrificing model quality.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 93
     },
     {
       "id": "Q94",
@@ -1086,7 +1179,8 @@
       "question": "How was Reinforcement Learning with Human Feedback (RLHF) executed during Llama 2-Chat alignment?",
       "domain": "Alignment & RLHF",
       "expected_answer": "Llama 2-Chat utilized iterative RLHF combining Rejection Sampling and Proximal Policy Optimization (PPO). Human annotators created binary comparison pairs based on Helpfulness and Safety. Two independent reward models (Helpfulness Reward Model and Safety Reward Model) were trained to guide policy optimization.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 94
     },
     {
       "id": "Q95",
@@ -1097,7 +1191,8 @@
       "question": "What is \"Ghost Attention\" (GAtt), and how does it improve multi-turn dialogue consistency in Llama 2-Chat?",
       "domain": "Dialogue Steering",
       "expected_answer": "Ghost Attention is a synthetic data augmentation technique that re-attaches system instruction prompts (e.g. \"Act as a editor\") to every user turn in a multi-turn conversation during fine-tuning. Loss is zeroed out on early turn prompts, forcing attention layers to maintain consistent adherence to initial system instructions across long dialogue histories.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 95
     },
     {
       "id": "Q96",
@@ -1108,7 +1203,8 @@
       "question": "What loss function modification is applied during Supervised Fine-Tuning (SFT) in Llama 2-Chat?",
       "domain": "SFT Loss Masking",
       "expected_answer": "During SFT, prompts and answers are concatenated into 4096-token sequences. An autoregressive language modeling objective is used, but the loss on tokens corresponding to the user prompt is zeroed out, backpropagating gradient updates strictly on answer tokens.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 96
     },
     {
       "id": "Q97",
@@ -1119,7 +1215,8 @@
       "question": "How does Llama 2-Chat manage the safety-helpfulness trade-off during RLHF tuning?",
       "domain": "Safety Alignment",
       "expected_answer": "Llama 2-Chat trained two separate reward models: one optimized strictly for Helpfulness and one for Safety. This prevented safety optimization from overly suppressing helpful responses to benign prompts, avoiding hyper-conservative refusal behavior.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 97
     },
     {
       "id": "Q98",
@@ -1134,7 +1231,8 @@
       "evidence": {
         "page": 7,
         "quote": "Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency."
-      }
+      },
+      "number": 98
     },
     {
       "id": "Q99",
@@ -1145,7 +1243,8 @@
       "question": "What context window length is supported by Llama 2, and how does it compare to Llama 1?",
       "domain": "Context Capacity",
       "expected_answer": "Llama 2 supports a 4096 token context window, doubling the 2048 token context window of Llama 1. This enables longer prompt context, multi-document retrieval inclusion, and extended multi-turn conversation tracking.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 99
     },
     {
       "id": "Q100",
@@ -1156,7 +1255,8 @@
       "question": "How does Llama 2-Chat 70B perform against open-source and proprietary models on human evaluation benchmarks?",
       "domain": "Benchmark Performance",
       "expected_answer": "On human evaluation benchmarks assessing helpfulness and safety across 4,000 prompts, Llama 2-Chat 70B performed comparably to ChatGPT (GPT-3.5) and significantly outperformed open-source models like MPT-30B-chat and Vicuna-33B.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 100
     },
     {
       "id": "Q101",
@@ -1167,7 +1267,8 @@
       "question": "What primary limitation of traditional NLP metrics (like ROUGE and BLEU) does the Ragas framework address?",
       "domain": "Evaluation Metrics",
       "expected_answer": "ROUGE and BLEU rely on exact n-gram overlap against human-annotated ground-truth reference answers. In RAG applications, ground-truth reference answers are expensive to produce, and correct generated responses can use completely different phrasing or synthesize facts from retrieved context. Ragas provides reference-free evaluation metrics using LLM feedback.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 101
     },
     {
       "id": "Q102",
@@ -1178,7 +1279,8 @@
       "question": "What are the three core evaluation dimensions evaluated by the Ragas framework?",
       "domain": "Ragas Triad",
       "expected_answer": "1. Faithfulness: Measures whether the generated answer is strictly grounded in the retrieved context (preventing hallucinations). 2. Answer Relevance: Measures whether the generated answer directly addresses the prompt question (preventing evasiveness). 3. Context Relevance: Measures how precisely the retrieved context focuses on necessary facts (preventing context clutter).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 102
     },
     {
       "id": "Q103",
@@ -1189,7 +1291,8 @@
       "question": "How is the Faithfulness score calculated in Ragas?",
       "domain": "Faithfulness Metric",
       "expected_answer": "1. An LLM breaks the generated answer A into a set of discrete statements S = s_1, s_2, , s_m. 2. For each statement s_i, the LLM verifies whether s_i can be inferred directly from the retrieved context C. 3. Faithfulness is computed as the proportion of supported statements: Faithfulness = |S_supported||S_total|",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 103
     },
     {
       "id": "Q104",
@@ -1200,7 +1303,8 @@
       "question": "How is the Answer Relevance score calculated in Ragas using embedding similarity?",
       "domain": "Relevance Metric",
       "expected_answer": "1. An LLM generates N synthetic questions q_i (N=3) based on the generated answer A. 2. Sentence embeddings v_q_i and v_q_orig are computed for synthetic and original questions using a sentence encoder. 3. Answer Relevance is calculated as the mean cosine similarity between synthetic questions and the original prompt question: Answer Relevance = 1 / N sum_i=1^N cosine_sim(v_q_i, v_q_orig)",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 104
     },
     {
       "id": "Q105",
@@ -1211,7 +1315,8 @@
       "question": "How is the Context Relevance score calculated in Ragas?",
       "domain": "Context Precision",
       "expected_answer": "1. An LLM extracts all sentences S_ext from the retrieved context C that are deemed essential to answering question q. 2. Context Relevance is calculated as the ratio of extracted relevant sentences to total context sentences: Context Relevance = |S_ext||S_total in C|",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 105
     },
     {
       "id": "Q106",
@@ -1226,7 +1331,8 @@
       "evidence": {
         "page": 4,
         "quote": "To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments."
-      }
+      },
+      "number": 106
     },
     {
       "id": "Q107",
@@ -1237,7 +1343,8 @@
       "question": "How strong is the correlation between Ragas automated scores and human judgments compared to baseline metrics?",
       "domain": "Human Alignment",
       "expected_answer": "Ragas metrics achieved high alignment with human agreement, reaching 85%+ agreement for Faithfulness and 90%+ agreement for Answer Relevance, significantly outperforming GPT-4 direct scoring and standard semantic similarity baselines.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 107
     },
     {
       "id": "Q108",
@@ -1248,7 +1355,8 @@
       "question": "How does Ragas integrate with widely-used developer frameworks for building RAG applications?",
       "domain": "Developer Integrations",
       "expected_answer": "Ragas provides native integrations with LangChain and LlamaIndex, allowing developers to run evaluation assertions over retrieved document nodes and generated responses directly within continuous integration pipelines.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 108
     },
     {
       "id": "Q109",
@@ -1259,7 +1367,8 @@
       "question": "Why does Ragas evaluate Context Relevance independently from Answer Relevance?",
       "domain": "Pipeline Diagnostics",
       "expected_answer": "Evaluating Context Relevance independently isolates retriever failures (e.g. retrieving noisy, redundant context) from generator failures (e.g. LLM ignoring retrieved facts). This enables developers to pinpoint whether performance degradation stems from the dense retriever or the generator LLM.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 109
     },
     {
       "id": "Q110",
@@ -1270,7 +1379,8 @@
       "question": "Can Ragas metrics be calculated when no reference gold answer is provided in production?",
       "domain": "Production Monitoring",
       "expected_answer": "Yes. All three primary Ragas metrics (Faithfulness, Answer Relevance, and Context Relevance) are completely reference-free, requiring only the prompt question, retrieved context passages, and generated answer text.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 110
     },
     {
       "id": "Q111",
@@ -1281,7 +1391,8 @@
       "question": "What primary limitation of standard RAG models does SELF-RAG address?",
       "domain": "Dynamic Retrieval",
       "expected_answer": "Standard RAG unconditionally retrieves a fixed number of documents K for every query regardless of necessity (wasting compute on simple queries) and lacks internal mechanisms to evaluate whether retrieved passages are relevant or whether generated outputs contain hallucinations. SELF-RAG introduces retrieval on-demand and fine-grained self-reflection.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 111
     },
     {
       "id": "Q112",
@@ -1292,7 +1403,8 @@
       "question": "What four categories of Reflection Tokens are introduced in the SELF-RAG framework?",
       "domain": "Reflection Tokens",
       "expected_answer": "1. Retrieve: Predicts whether external retrieval is necessary ([Yes], [No], [Continue]). 2. ISREL (Is Relevant): Evaluates whether a retrieved passage d is relevant to prompt x ([Relevant], [Irrelevant]). 3. ISSUP (Is Supported): Evaluates whether the generated segment is supported by passage d ([Fully Supported], [Partially Supported], [No Support]). 4. ISUSE (Is Useful): Evaluates overall utility of generated segment ([5], [4], [3], [2], [1]).",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 112
     },
     {
       "id": "Q113",
@@ -1303,7 +1415,8 @@
       "question": "How does SELF-RAG execute segment-level tree decoding at inference time?",
       "domain": "Tree Decoding Algorithm",
       "expected_answer": "Given preceding text y_<t, SELF-RAG predicts Retrieve. If Retrieve = Yes: 1. Retriever R fetches top-K passages D. 2. Generator M processes each passage d in D in parallel, generating continuation candidate segments y_t. 3. Critic tokens (ISREL, ISSUP, ISUSE) are predicted for each candidate. 4. Segment-level beam search (beam width B) ranks candidates using weighted linear combination scores S = sum w_G s_t^G to select the top segment sequence.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 113
     },
     {
       "id": "Q114",
@@ -1314,7 +1427,8 @@
       "question": "How is supervised training data constructed for SELF-RAG's Generator Model (M)?",
       "domain": "Data Augmentation",
       "expected_answer": "A Critic Model C (trained by prompting GPT-4 with reflection token definitions) annotates standard instruction-following data (x, y). C inserts Retrieve tokens, passage relevance tags (ISREL), groundness tags (ISSUP), and utility scores (ISUSE) into the text. The generator M is then fine-tuned on this augmented dataset D_ using standard autoregressive cross-entropy loss.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 114
     },
     {
       "id": "Q115",
@@ -1325,7 +1439,8 @@
       "question": "How does SELF-RAG adjust its retrieval behavior adaptively using a probability threshold \\delta?",
       "domain": "Adaptive Thresholding",
       "expected_answer": "Instead of hard boolean predictions, retrieval is triggered if the normalized probability of generating Retrieve = Yes exceeds threshold : p(Retrieve = Yes) / p(Retrieve = Yes) + p(Retrieve = No) > Lowering (e.g. =0.2) increases retrieval frequency for complex tasks, while raising disables retrieval for simple conversational queries.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 115
     },
     {
       "id": "Q116",
@@ -1336,7 +1451,8 @@
       "question": "On what parameter size of Llama 2 was SELF-RAG trained, and how does it compare to ChatGPT?",
       "domain": "Empirical Results",
       "expected_answer": "SELF-RAG was trained on 7B and 13B parameter Llama 2 backbones. On open-domain QA, reasoning (PopQA, PubHealth, ASQA), and biography generation, SELF-RAG 7B and 13B significantly outperformed standard RAG baselines, Llama-2-FT, and even ChatGPT (Ret-ChatGPT) across accuracy and citation precision metrics.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 116
     },
     {
       "id": "Q117",
@@ -1347,7 +1463,8 @@
       "question": "How does SELF-RAG ensure citation attribution in generated text?",
       "domain": "Citation Mechanics",
       "expected_answer": "During tree-decoding, candidates that score high on ISSUP = Fully Supported and ISREL = Relevant are prioritized in beam search. When a segment drawn from document d is selected, explicit bracketed citations referencing d are inserted into the sequence, linking claims directly to verified context.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 117
     },
     {
       "id": "Q118",
@@ -1358,7 +1475,8 @@
       "question": "How does SELF-RAG handle queries where all retrieved passages are marked as [Irrelevant] by the ISREL critic token?",
       "domain": "Irrelevant Context Fallback",
       "expected_answer": "When all retrieved passages d in D are evaluated as ISREL = Irrelevant, beam search penalizes candidate segments that rely on d. SELF-RAG falls back to generating the output segment without conditioning on the retrieved text, relying on its internal parametric memory.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 118
     },
     {
       "id": "Q119",
@@ -1373,7 +1491,8 @@
       "evidence": {
         "page": 7,
         "quote": "As a default configuration, we assign the weight terms ISREL , ISSUP , ISUSE values of 1.0, 1.0 and 0.5, respectively."
-      }
+      },
+      "number": 119
     },
     {
       "id": "Q120",
@@ -1384,7 +1503,8 @@
       "question": "How does SELF-RAG compare to Toolformer in handling external API / knowledge access?",
       "domain": "Comparative Paradigms",
       "expected_answer": "Toolformer pre-trains LMs to insert linear API call strings (e.g. Wikipedia search). SELF-RAG processes retrieved candidate passages in parallel during segment-level beam search, using explicit self-reflection tokens (ISREL, ISSUP) to critique factual grounding and output utility dynamically.",
-      "verification_rationale": null
+      "verification_rationale": null,
+      "number": 120
     },
     {
       "id": "oos_001",
@@ -1393,7 +1513,8 @@
       "question": "What specific float16 mixed-precision training loss scaling factor was used when training the Transformer base model on 8 NVIDIA P100 GPUs?",
       "paper_id": "1706.03762.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2017 Transformer paper trained using single-precision (fp32) or tensor float without FP16 loss scaling, and does not mention FP16 loss scaling factors."
+      "reason": "The 2017 Transformer paper trained using single-precision (fp32) or tensor float without FP16 loss scaling, and does not mention FP16 loss scaling factors.",
+      "number": 121
     },
     {
       "id": "oos_002",
@@ -1402,7 +1523,8 @@
       "question": "How does the Transformer paper handle rotary position embeddings (RoPE) when scaling context length beyond 4096 tokens?",
       "paper_id": "1706.03762.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The Transformer paper (Vaswani et al., 2017) uses fixed sinusoidal positional encodings, not Rotary Position Embeddings (RoPE), which were introduced in 2021."
+      "reason": "The Transformer paper (Vaswani et al., 2017) uses fixed sinusoidal positional encodings, not Rotary Position Embeddings (RoPE), which were introduced in 2021.",
+      "number": 122
     },
     {
       "id": "oos_003",
@@ -1411,7 +1533,8 @@
       "question": "What was the exact throughput reduction (in tokens/sec) when replacing scaled dot-product attention with FlashAttention-2 in the original Transformer architecture?",
       "paper_id": "1706.03762.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "FlashAttention-2 was published in 2023 and is not mentioned or benchmarked in the original 2017 Transformer paper."
+      "reason": "FlashAttention-2 was published in 2023 and is not mentioned or benchmarked in the original 2017 Transformer paper.",
+      "number": 123
     },
     {
       "id": "oos_004",
@@ -1420,7 +1543,8 @@
       "question": "What hyperparameter values ($k_1$ and $b$) were chosen for the BM25 sparse retrieval sub-layer in the Transformer decoder?",
       "paper_id": "1706.03762.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The original Transformer is a pure encoder-decoder sequence-to-sequence model and does not contain a BM25 sparse retrieval sub-layer."
+      "reason": "The original Transformer is a pure encoder-decoder sequence-to-sequence model and does not contain a BM25 sparse retrieval sub-layer.",
+      "number": 124
     },
     {
       "id": "oos_005",
@@ -1429,7 +1553,8 @@
       "question": "What was the exact GPU memory overhead (in MB) of the KV-cache during multi-head attention decoding for sequences of 8192 tokens in Vaswani et al.?",
       "paper_id": "1706.03762.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The paper evaluated maximum sequence lengths of 1024/2048 tokens for translation/parsing and does not report KV-cache MB memory profiling for 8192-token sequences."
+      "reason": "The paper evaluated maximum sequence lengths of 1024/2048 tokens for translation/parsing and does not report KV-cache MB memory profiling for 8192-token sequences.",
+      "number": 125
     },
     {
       "id": "oos_006",
@@ -1438,7 +1563,8 @@
       "question": "What target learning rate and batch size schedule were used when fine-tuning BERT-Large using Direct Preference Optimization (DPO)?",
       "paper_id": "1810.04805.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "DPO was introduced in 2023 and was not used or evaluated in the 2018 BERT paper, which relied solely on MLM and NSP pre-training followed by standard task fine-tuning."
+      "reason": "DPO was introduced in 2023 and was not used or evaluated in the 2018 BERT paper, which relied solely on MLM and NSP pre-training followed by standard task fine-tuning.",
+      "number": 126
     },
     {
       "id": "oos_007",
@@ -1447,7 +1573,8 @@
       "question": "How does BERT's Next Sentence Prediction (NSP) loss perform when trained on multi-modal image-text pairs from LAION-5B?",
       "paper_id": "1810.04805.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "BERT pre-training in Devlin et al. (2018) was strictly text-only, using BooksCorpus and English Wikipedia; LAION-5B and multimodal pairs are not part of BERT."
+      "reason": "BERT pre-training in Devlin et al. (2018) was strictly text-only, using BooksCorpus and English Wikipedia; LAION-5B and multimodal pairs are not part of BERT.",
+      "number": 127
     },
     {
       "id": "oos_008",
@@ -1456,7 +1583,8 @@
       "question": "What is the impact of using 4-bit NormalFloat (NF4) QLoRA quantization on BERT-Base accuracy across GLUE tasks?",
       "paper_id": "1810.04805.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "QLoRA (Dettmers et al., 2023) and 4-bit NF4 quantization were developed years after BERT and are not covered in the original paper."
+      "reason": "QLoRA (Dettmers et al., 2023) and 4-bit NF4 quantization were developed years after BERT and are not covered in the original paper.",
+      "number": 128
     },
     {
       "id": "oos_009",
@@ -1465,7 +1593,8 @@
       "question": "What parameter value for chunk size ($B$) and overlap ($O$) was specified in Devlin et al. to handle documents exceeding 512 tokens in SQuAD v1.1?",
       "paper_id": "1810.04805.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The BERT paper specifies a sliding window stride of 128 tokens for long contexts in SQuAD, but does not define chunking parameter symbols $B$ and $O$ or formal document chunking heuristics."
+      "reason": "The BERT paper specifies a sliding window stride of 128 tokens for long contexts in SQuAD, but does not define chunking parameter symbols $B$ and $O$ or formal document chunking heuristics.",
+      "number": 129
     },
     {
       "id": "oos_010",
@@ -1474,7 +1603,8 @@
       "question": "What was the exact reduction in pre-training wall-clock hours achieved by enabling FlashAttention in BERT's masked multi-head self-attention?",
       "paper_id": "1810.04805.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "FlashAttention was introduced in 2022 and is not mentioned or benchmarked in the 2018 BERT paper."
+      "reason": "FlashAttention was introduced in 2022 and is not mentioned or benchmarked in the 2018 BERT paper.",
+      "number": 130
     },
     {
       "id": "oos_011",
@@ -1483,7 +1613,8 @@
       "question": "How does SBERT perform when fine-tuned using Grouped-Query Attention (GQA) instead of Multi-Head Attention (MHA)?",
       "paper_id": "1908.10084.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Grouped-Query Attention (GQA) was introduced in 2023 and is not evaluated or discussed in the 2019 SBERT paper."
+      "reason": "Grouped-Query Attention (GQA) was introduced in 2023 and is not evaluated or discussed in the 2019 SBERT paper.",
+      "number": 131
     },
     {
       "id": "oos_012",
@@ -1492,7 +1623,8 @@
       "question": "What is the mathematically defined loss function used by SBERT when optimizing multi-vector token interactions similar to ColBERT?",
       "paper_id": "1908.10084.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "SBERT uses single fixed-size dense vector embeddings (pooling transformer outputs) and cosine similarity, not multi-vector late-interaction mechanisms like ColBERT."
+      "reason": "SBERT uses single fixed-size dense vector embeddings (pooling transformer outputs) and cosine similarity, not multi-vector late-interaction mechanisms like ColBERT.",
+      "number": 132
     },
     {
       "id": "oos_013",
@@ -1501,7 +1633,8 @@
       "question": "What exact Matryoshka Representation Learning (MRL) loss weight was applied to truncate SBERT embeddings from 768 to 128 dimensions?",
       "paper_id": "1908.10084.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Matryoshka Representation Learning (MRL) was introduced in 2022; Reimers et al. (2019) do not use MRL or dimension truncation loss functions."
+      "reason": "Matryoshka Representation Learning (MRL) was introduced in 2022; Reimers et al. (2019) do not use MRL or dimension truncation loss functions.",
+      "number": 133
     },
     {
       "id": "oos_014",
@@ -1510,7 +1643,8 @@
       "question": "How does SBERT's cross-encoder baseline compare to BM25 when retrieving documents from an HNSW index with M=16 and efConstruction=200?",
       "paper_id": "1908.10084.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The SBERT paper does not evaluate vector index graph parameters (HNSW $M$, $efConstruction$) or compare cross-encoders against HNSW indexing setups."
+      "reason": "The SBERT paper does not evaluate vector index graph parameters (HNSW $M$, $efConstruction$) or compare cross-encoders against HNSW indexing setups.",
+      "number": 134
     },
     {
       "id": "oos_015",
@@ -1519,7 +1653,8 @@
       "question": "What accuracy improvement did SBERT achieve when using RoBERTa-large with 8-bit integer (INT8) quantization on the STS benchmark?",
       "paper_id": "1908.10084.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The SBERT paper evaluates full-precision (fp32) BERT and RoBERTa models and does not test INT8 quantization."
+      "reason": "The SBERT paper evaluates full-precision (fp32) BERT and RoBERTa models and does not test INT8 quantization.",
+      "number": 135
     },
     {
       "id": "oos_016",
@@ -1528,7 +1663,8 @@
       "question": "What is the throughput latency (in ms) of DPR when querying a Milvus vector database running on an NVIDIA H100 cluster?",
       "paper_id": "2004.04906.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The DPR paper (Karpukhin et al., 2020) evaluated FAISS indices on CPU/GPU hardware available in 2020; Milvus and NVIDIA H100 GPUs are not in the paper."
+      "reason": "The DPR paper (Karpukhin et al., 2020) evaluated FAISS indices on CPU/GPU hardware available in 2020; Milvus and NVIDIA H100 GPUs are not in the paper.",
+      "number": 136
     },
     {
       "id": "oos_017",
@@ -1537,7 +1673,8 @@
       "question": "How does DPR's dual-encoder performance change when using reciprocal rank fusion (RRF) to combine dense vectors with BM25 sparse scores?",
       "paper_id": "2004.04906.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The DPR paper compares DPR directly against BM25 and hybrid combinations, but does not use or define Reciprocal Rank Fusion (RRF)."
+      "reason": "The DPR paper compares DPR directly against BM25 and hybrid combinations, but does not use or define Reciprocal Rank Fusion (RRF).",
+      "number": 137
     },
     {
       "id": "oos_018",
@@ -1546,7 +1683,8 @@
       "question": "What exact parameter settings ($k_1=1.2, b=0.75$) were tuned for the sparse BM25 retriever used as a baseline in Karpukhin et al.?",
       "paper_id": "2004.04906.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The DPR paper uses Lucene's default BM25 implementation for baseline comparisons without detailing specific $k_1$ or $b$ grid search tuning."
+      "reason": "The DPR paper uses Lucene's default BM25 implementation for baseline comparisons without detailing specific $k_1$ or $b$ grid search tuning.",
+      "number": 138
     },
     {
       "id": "oos_019",
@@ -1555,7 +1693,8 @@
       "question": "What performance degradation occurs in DPR when the passage chunk size is reduced from 100 words to 25 words?",
       "paper_id": "2004.04906.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "DPR evaluates non-overlapping passage chunks of exactly 100 words and does not report experimental variations for 25-word chunking."
+      "reason": "DPR evaluates non-overlapping passage chunks of exactly 100 words and does not report experimental variations for 25-word chunking.",
+      "number": 139
     },
     {
       "id": "oos_020",
@@ -1564,7 +1703,8 @@
       "question": "How does DPR integrate Asymmetric Hashing (AH) to reduce FAISS index RAM consumption below 1 GB for 21 million passages?",
       "paper_id": "2004.04906.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "DPR uses FAISS Flat, HNSW, and IVFPQ indices, but does not analyze or implement Asymmetric Hashing (AH) for memory reduction."
+      "reason": "DPR uses FAISS Flat, HNSW, and IVFPQ indices, but does not analyze or implement Asymmetric Hashing (AH) for memory reduction.",
+      "number": 140
     },
     {
       "id": "oos_021",
@@ -1573,7 +1713,8 @@
       "question": "What is the exact mathematical formulation of the contrastive preference optimization (CPO) loss used to fine-tune RAG-Sequence?",
       "paper_id": "2005.11401.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Contrastive Preference Optimization (CPO) was introduced in 2024; Lewis et al. (2020) fine-tune RAG end-to-end using marginal likelihood optimization over ground truth answers."
+      "reason": "Contrastive Preference Optimization (CPO) was introduced in 2024; Lewis et al. (2020) fine-tune RAG end-to-end using marginal likelihood optimization over ground truth answers.",
+      "number": 141
     },
     {
       "id": "oos_022",
@@ -1582,7 +1723,8 @@
       "question": "How does RAG-Token generation perform when replacing the BART generator with Llama-3-70B-Instruct?",
       "paper_id": "2005.11401.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2020 RAG paper uses BART-Large as its parametric generator; Llama 3 was released in 2024 and is not covered."
+      "reason": "The 2020 RAG paper uses BART-Large as its parametric generator; Llama 3 was released in 2024 and is not covered.",
+      "number": 142
     },
     {
       "id": "oos_023",
@@ -1591,7 +1733,8 @@
       "question": "What chunk overlap percentage (e.g., 10%, 20%) was applied when splitting the Wikipedia dump into 100-word passages for RAG's non-parametric index?",
       "paper_id": "2005.11401.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2020 RAG paper uses the pre-split 100-word non-overlapping passages from DPR and does not investigate overlapping chunk windows."
+      "reason": "The 2020 RAG paper uses the pre-split 100-word non-overlapping passages from DPR and does not investigate overlapping chunk windows.",
+      "number": 143
     },
     {
       "id": "oos_024",
@@ -1600,7 +1743,8 @@
       "question": "What impact does speculative decoding have on RAG-Sequence inference speed when generating 500-token answers?",
       "paper_id": "2005.11401.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Speculative decoding (Leviathan et al., 2023) is not mentioned or evaluated in the 2020 RAG paper."
+      "reason": "Speculative decoding (Leviathan et al., 2023) is not mentioned or evaluated in the 2020 RAG paper.",
+      "number": 144
     },
     {
       "id": "oos_025",
@@ -1609,7 +1753,8 @@
       "question": "How does RAG's Maximum Inner Product Search (MIPS) scale when indexing 1 billion web pages from Common Crawl instead of Wikipedia?",
       "paper_id": "2005.11401.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2020 RAG paper constructs its non-parametric knowledge base exclusively from the December 2018 Wikipedia dump (21 million passages) and does not test 1B Common Crawl pages."
+      "reason": "The 2020 RAG paper constructs its non-parametric knowledge base exclusively from the December 2018 Wikipedia dump (21 million passages) and does not test 1B Common Crawl pages.",
+      "number": 145
     },
     {
       "id": "oos_026",
@@ -1618,7 +1763,8 @@
       "question": "What is the exact performance improvement of Chain-of-Thought (CoT) prompting when combined with Tree-of-Thoughts (ToT) search on GSM8K?",
       "paper_id": "2201.11903.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Tree-of-Thoughts (ToT, Yao et al., 2023) was published after Wei et al. (2022) and is not evaluated in the CoT paper."
+      "reason": "Tree-of-Thoughts (ToT, Yao et al., 2023) was published after Wei et al. (2022) and is not evaluated in the CoT paper.",
+      "number": 146
     },
     {
       "id": "oos_027",
@@ -1627,7 +1773,8 @@
       "question": "How does CoT prompting perform on GSM8K when the model parameters are quantized to 2-bit using GPTQ?",
       "paper_id": "2201.11903.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Wei et al. (2022) evaluated full-precision unquantized LMs (PaLM, GPT-3, LaMDA, Codex) and do not test 2-bit GPTQ quantization."
+      "reason": "Wei et al. (2022) evaluated full-precision unquantized LMs (PaLM, GPT-3, LaMDA, Codex) and do not test 2-bit GPTQ quantization.",
+      "number": 147
     },
     {
       "id": "oos_028",
@@ -1636,7 +1783,8 @@
       "question": "What is the exact financial cost (in USD) of running 8-shot CoT prompts over 1,000 queries on the OpenAI gpt-4o API?",
       "paper_id": "2201.11903.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The CoT paper evaluated models available in 2021-2022 (PaLM, GPT-3 text-davinci-001, Codex) and does not mention GPT-4o or API pricing."
+      "reason": "The CoT paper evaluated models available in 2021-2022 (PaLM, GPT-3 text-davinci-001, Codex) and does not mention GPT-4o or API pricing.",
+      "number": 148
     },
     {
       "id": "oos_029",
@@ -1645,7 +1793,8 @@
       "question": "How does Chain-of-Thought prompting improve vision-language model accuracy on the ScienceQA multimodal benchmark?",
       "paper_id": "2201.11903.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Wei et al. (2022) evaluate purely textual language models across arithmetic, commonsense, and symbolic tasks; multimodal vision tasks are not included."
+      "reason": "Wei et al. (2022) evaluate purely textual language models across arithmetic, commonsense, and symbolic tasks; multimodal vision tasks are not included.",
+      "number": 149
     },
     {
       "id": "oos_030",
@@ -1654,7 +1803,8 @@
       "question": "What is the optimal temperature setting when combining Chain-of-Thought with Self-Consistency across 100 sampled paths?",
       "paper_id": "2201.11903.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The CoT paper focuses on standard few-shot greedy decoding and manual prompt construction; Self-Consistency (Wang et al., 2022) is a separate follow-up work."
+      "reason": "The CoT paper focuses on standard few-shot greedy decoding and manual prompt construction; Self-Consistency (Wang et al., 2022) is a separate follow-up work.",
+      "number": 150
     },
     {
       "id": "oos_031",
@@ -1663,7 +1813,8 @@
       "question": "How does ReAct perform when using Toolformer-style self-supervised API call insertion instead of few-shot prompting?",
       "paper_id": "2210.03629.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Toolformer (Schick et al., 2023) is a separate line of work and is not integrated or evaluated in the 2022 ReAct paper."
+      "reason": "Toolformer (Schick et al., 2023) is a separate line of work and is not integrated or evaluated in the 2022 ReAct paper.",
+      "number": 151
     },
     {
       "id": "oos_032",
@@ -1672,7 +1823,8 @@
       "question": "What is the inference latency reduction when executing ReAct action loops asynchronously using vLLM continuous batching?",
       "paper_id": "2210.03629.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "vLLM and continuous batching (Kwon et al., 2023) were developed after Yao et al. (2022) and are not benchmarked."
+      "reason": "vLLM and continuous batching (Kwon et al., 2023) were developed after Yao et al. (2022) and are not benchmarked.",
+      "number": 152
     },
     {
       "id": "oos_033",
@@ -1681,7 +1833,8 @@
       "question": "What exact system prompt structure is required to prevent ReAct agents from incurring infinite loops in WebShop when encountering 404 HTTP errors?",
       "paper_id": "2210.03629.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Yao et al. (2022) evaluate ReAct on WebShop via standard environment actions (search, click) but do not detail handling 404 HTTP network exception codes."
+      "reason": "Yao et al. (2022) evaluate ReAct on WebShop via standard environment actions (search, click) but do not detail handling 404 HTTP network exception codes.",
+      "number": 153
     },
     {
       "id": "oos_034",
@@ -1690,7 +1843,8 @@
       "question": "How does fine-tuning ReAct with Direct Preference Optimization (DPO) compare to Reinforcement Learning from AI Feedback (RLAIF)?",
       "paper_id": "2210.03629.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "DPO and RLAIF are post-2022 alignment techniques not present in the ReAct paper, which used standard imitation fine-tuning (SFT) on trajectory traces."
+      "reason": "DPO and RLAIF are post-2022 alignment techniques not present in the ReAct paper, which used standard imitation fine-tuning (SFT) on trajectory traces.",
+      "number": 154
     },
     {
       "id": "oos_035",
@@ -1699,7 +1853,8 @@
       "question": "What is the maximum number of tool calls allowed per trace before ReAct experiences severe context window truncation on 32k context models?",
       "paper_id": "2210.03629.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The ReAct paper evaluated models with context limits of 2048/4096 tokens (PaLM, Codex) and did not test 32k context windows or limits exceeding 7-8 steps."
+      "reason": "The ReAct paper evaluated models with context limits of 2048/4096 tokens (PaLM, Codex) and did not test 32k context windows or limits exceeding 7-8 steps.",
+      "number": 155
     },
     {
       "id": "oos_036",
@@ -1708,7 +1863,8 @@
       "question": "What is the mathematical formulation for calculating the loss in HyDE when training the generator model end-to-end with DPO?",
       "paper_id": "2212.10496.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "HyDE (Gao et al., 2022) is an unsupervised zero-shot retrieval framework that uses off-the-shelf generative models and contastive encoders without end-to-end DPO training."
+      "reason": "HyDE (Gao et al., 2022) is an unsupervised zero-shot retrieval framework that uses off-the-shelf generative models and contastive encoders without end-to-end DPO training.",
+      "number": 156
     },
     {
       "id": "oos_037",
@@ -1717,7 +1873,8 @@
       "question": "How does HyDE's retrieval accuracy compare to Cohere Rerank v3 when evaluating non-English queries on MS-MARCO?",
       "paper_id": "2212.10496.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Cohere Rerank v3 is a proprietary 2024 cross-encoder reranker not evaluated in the 2022 HyDE paper."
+      "reason": "Cohere Rerank v3 is a proprietary 2024 cross-encoder reranker not evaluated in the 2022 HyDE paper.",
+      "number": 157
     },
     {
       "id": "oos_038",
@@ -1726,7 +1883,8 @@
       "question": "What is the impact of generating 50 hypothetical documents per query instead of 8 on dense retrieval latency and memory consumption?",
       "paper_id": "2212.10496.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Gao et al. (2022) test generating 1 to 10 hypothetical documents (typically averaging 5 or 8) and do not benchmark 50 hypothetical documents."
+      "reason": "Gao et al. (2022) test generating 1 to 10 hypothetical documents (typically averaging 5 or 8) and do not benchmark 50 hypothetical documents.",
+      "number": 158
     },
     {
       "id": "oos_039",
@@ -1735,7 +1893,8 @@
       "question": "How does HyDE perform when the underlying dense encoder is replaced with BGE-M3 multi-linguality embeddings?",
       "paper_id": "2212.10496.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "BGE-M3 was released in 2024; Gao et al. (2022) evaluated Contriever and mContriever models."
+      "reason": "BGE-M3 was released in 2024; Gao et al. (2022) evaluated Contriever and mContriever models.",
+      "number": 159
     },
     {
       "id": "oos_040",
@@ -1744,7 +1903,8 @@
       "question": "What exact prompt template allows HyDE to generate hypothetical SQL queries for text-to-SQL retrieval tasks?",
       "paper_id": "2212.10496.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "HyDE is evaluated on text document retrieval across web, news, and academic QA datasets, not on text-to-SQL or database schema retrieval."
+      "reason": "HyDE is evaluated on text document retrieval across web, news, and academic QA datasets, not on text-to-SQL or database schema retrieval.",
+      "number": 160
     },
     {
       "id": "oos_041",
@@ -1753,7 +1913,8 @@
       "question": "What is the mathematical formulation of RoPE frequency scaling (YARN) used to eliminate the U-shaped positional bias curve in 128k context models?",
       "paper_id": "2307.03172.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "YaRN and RoPE scaling methods (Peng et al., 2023) were introduced after Liu et al. (2023) and are not evaluated in the Lost in the Middle paper."
+      "reason": "YaRN and RoPE scaling methods (Peng et al., 2023) were introduced after Liu et al. (2023) and are not evaluated in the Lost in the Middle paper.",
+      "number": 161
     },
     {
       "id": "oos_042",
@@ -1762,7 +1923,8 @@
       "question": "How does the U-shaped positional bias in Liu et al. change when evaluated on visual tokens using GPT-4 Vision?",
       "paper_id": "2307.03172.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Liu et al. (2023) focus exclusively on multi-document text QA and key-value string retrieval, not visual tokens or multimodal LLMs."
+      "reason": "Liu et al. (2023) focus exclusively on multi-document text QA and key-value string retrieval, not visual tokens or multimodal LLMs.",
+      "number": 162
     },
     {
       "id": "oos_043",
@@ -1771,7 +1933,8 @@
       "question": "What exact KV-cache compression ratio is required by Activation Beacon to maintain 100% retrieval accuracy for middle-located documents?",
       "paper_id": "2307.03172.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Activation Beacon (Zhang et al., 2024) is a post-2023 long-context architecture not present in Liu et al. (2023)."
+      "reason": "Activation Beacon (Zhang et al., 2024) is a post-2023 long-context architecture not present in Liu et al. (2023).",
+      "number": 163
     },
     {
       "id": "oos_044",
@@ -1780,7 +1943,8 @@
       "question": "What is the difference in U-shaped curve degradation when comparing FlashAttention-2 versus standard attention mechanisms on 64k inputs?",
       "paper_id": "2307.03172.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The Lost in the Middle paper evaluates model output accuracy as a function of document position, independent of attention kernel implementations like FlashAttention-2."
+      "reason": "The Lost in the Middle paper evaluates model output accuracy as a function of document position, independent of attention kernel implementations like FlashAttention-2.",
+      "number": 164
     },
     {
       "id": "oos_045",
@@ -1789,7 +1953,8 @@
       "question": "How does sorting retrieved passages by dense similarity score instead of document length affect the position of the key document in multi-doc QA?",
       "paper_id": "2307.03172.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Liu et al. (2023) explicitly control the position of the answer-bearing document to observe positional bias, but do not evaluate dense similarity-based re-sorting algorithms."
+      "reason": "Liu et al. (2023) explicitly control the position of the answer-bearing document to observe positional bias, but do not evaluate dense similarity-based re-sorting algorithms.",
+      "number": 165
     },
     {
       "id": "oos_046",
@@ -1798,7 +1963,8 @@
       "question": "What are the exact training loss hyperparameters used for Llama-3-70B during its 15 trillion token pre-training run?",
       "paper_id": "2307.09288.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The paper describes Llama 2 (up to 70B parameters trained on 2T tokens); Llama 3 was released in 2024 and is not covered in Touvron et al. (2023)."
+      "reason": "The paper describes Llama 2 (up to 70B parameters trained on 2T tokens); Llama 3 was released in 2024 and is not covered in Touvron et al. (2023).",
+      "number": 166
     },
     {
       "id": "oos_047",
@@ -1807,7 +1973,8 @@
       "question": "What is the architectural modifications required to implement SwiGLU activations with 8-bit quantization in Llama 2-Chat on mobile ARM processors?",
       "paper_id": "2307.09288.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The Llama 2 paper details SFT, RLHF, safety tuning, and architecture specifications for standard GPU training, but does not cover mobile ARM quantization."
+      "reason": "The Llama 2 paper details SFT, RLHF, safety tuning, and architecture specifications for standard GPU training, but does not cover mobile ARM quantization.",
+      "number": 167
     },
     {
       "id": "oos_048",
@@ -1816,7 +1983,8 @@
       "question": "How does Llama 2-Chat's RLHF alignment algorithm differ from Group Relative Policy Optimization (GRPO) used in DeepSeek-R1?",
       "paper_id": "2307.09288.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "GRPO (DeepSeek, 2024) is a recent reinforcement learning method not mentioned in the 2023 Llama 2 paper, which uses PPO and Rejection Sampling."
+      "reason": "GRPO (DeepSeek, 2024) is a recent reinforcement learning method not mentioned in the 2023 Llama 2 paper, which uses PPO and Rejection Sampling.",
+      "number": 168
     },
     {
       "id": "oos_049",
@@ -1825,7 +1993,8 @@
       "question": "What exact percentage of Llama 2's pre-training corpus consisted of private medical records from Epic Systems databases?",
       "paper_id": "2307.09288.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Llama 2 was trained exclusively on publicly available online datasets; private medical databases like Epic Systems were explicitly excluded."
+      "reason": "Llama 2 was trained exclusively on publicly available online datasets; private medical databases like Epic Systems were explicitly excluded.",
+      "number": 169
     },
     {
       "id": "oos_050",
@@ -1834,7 +2003,8 @@
       "question": "What is the exact performance drop in Llama 2-70B when replacing Ghost Attention (GAtt) with MQA during multi-turn dialogs?",
       "paper_id": "2307.09288.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Llama 2 introduces GAtt to maintain multi-turn context control, but does not benchmark replacing GAtt with Multi-Query Attention (MQA)."
+      "reason": "Llama 2 introduces GAtt to maintain multi-turn context control, but does not benchmark replacing GAtt with Multi-Query Attention (MQA).",
+      "number": 170
     },
     {
       "id": "oos_051",
@@ -1843,7 +2013,8 @@
       "question": "What is the exact F1 score correlation between Ragas metrics and human evaluators on the RAGTruth industrial dataset?",
       "paper_id": "2309.15217.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Ragas (Es et al., 2023) evaluates alignment using their curated WikiEval dataset and does not evaluate on the RAGTruth dataset."
+      "reason": "Ragas (Es et al., 2023) evaluates alignment using their curated WikiEval dataset and does not evaluate on the RAGTruth dataset.",
+      "number": 171
     },
     {
       "id": "oos_052",
@@ -1852,7 +2023,8 @@
       "question": "How does Ragas compute answer faithfulness using BERTScore instead of GPT-4 as the underlying judge model?",
       "paper_id": "2309.15217.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2023 Ragas paper relies on LLM-as-a-judge (specifically GPT-3.5/GPT-4) for extracting statements and verification, not BERTScore."
+      "reason": "The 2023 Ragas paper relies on LLM-as-a-judge (specifically GPT-3.5/GPT-4) for extracting statements and verification, not BERTScore.",
+      "number": 172
     },
     {
       "id": "oos_053",
@@ -1861,7 +2033,8 @@
       "question": "What is the mathematically defined formula for Ragas' Context Precision metric when evaluating multi-vector ColBERT retrieval outputs?",
       "paper_id": "2309.15217.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Ragas metrics evaluate text passages and generated text outputs; they do not define specific mathematical formulation adaptations for multi-vector token-level ColBERT embeddings."
+      "reason": "Ragas metrics evaluate text passages and generated text outputs; they do not define specific mathematical formulation adaptations for multi-vector token-level ColBERT embeddings.",
+      "number": 173
     },
     {
       "id": "oos_054",
@@ -1870,7 +2043,8 @@
       "question": "How does Ragas handle reference-free evaluation for multimodal RAG pipelines containing charts and images?",
       "paper_id": "2309.15217.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The 2023 Ragas paper is strictly text-based (evaluating text context, query, and text response) and does not cover multimodal image/chart evaluation."
+      "reason": "The 2023 Ragas paper is strictly text-based (evaluating text context, query, and text response) and does not cover multimodal image/chart evaluation.",
+      "number": 174
     },
     {
       "id": "oos_055",
@@ -1879,7 +2053,8 @@
       "question": "What is the runtime speedup of Ragas evaluation when using TensorRT-LLM instead of the vLLM engine for judge model inference?",
       "paper_id": "2309.15217.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "The Ragas paper presents the evaluation metrics framework and dataset correlation, without benchmarking LLM inference server engines like TensorRT-LLM or vLLM."
+      "reason": "The Ragas paper presents the evaluation metrics framework and dataset correlation, without benchmarking LLM inference server engines like TensorRT-LLM or vLLM.",
+      "number": 175
     },
     {
       "id": "oos_056",
@@ -1888,7 +2063,8 @@
       "question": "How does SELF-RAG integrate Direct Preference Optimization (DPO) to align critic model reflection token prediction probabilities?",
       "paper_id": "2310.11511.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "SELF-RAG (Asai et al., 2023) uses Supervised Fine-Tuning (SFT) on GPT-4 annotated trajectories for critic and generator training, not DPO."
+      "reason": "SELF-RAG (Asai et al., 2023) uses Supervised Fine-Tuning (SFT) on GPT-4 annotated trajectories for critic and generator training, not DPO.",
+      "number": 176
     },
     {
       "id": "oos_057",
@@ -1897,7 +2073,8 @@
       "question": "What is the exact memory reduction achieved when quantizing SELF-RAG reflection tokens into 2-bit bitvectors during decoding?",
       "paper_id": "2310.11511.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Asai et al. (2023) represent reflection tokens as standard special vocabulary tokens and do not evaluate 2-bit bitvector token quantization."
+      "reason": "Asai et al. (2023) represent reflection tokens as standard special vocabulary tokens and do not evaluate 2-bit bitvector token quantization.",
+      "number": 177
     },
     {
       "id": "oos_058",
@@ -1906,7 +2083,8 @@
       "question": "How does SELF-RAG perform when applied to agentic tool-use environments like ALFWorld?",
       "paper_id": "2310.11511.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "SELF-RAG is evaluated on open-domain QA, long-form generation, and reasoning (PopQA, TriviaQA, PubHealth, Bio, FactScore), not interactive agent environments like ALFWorld."
+      "reason": "SELF-RAG is evaluated on open-domain QA, long-form generation, and reasoning (PopQA, TriviaQA, PubHealth, Bio, FactScore), not interactive agent environments like ALFWorld.",
+      "number": 178
     },
     {
       "id": "oos_059",
@@ -1915,7 +2093,8 @@
       "question": "What threshold value for the `[IsRel]` reflection token probability guarantees zero false positives during retrieval gating?",
       "paper_id": "2310.11511.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "SELF-RAG allows adjusting reflection token thresholds during inference to tune precision/recall, but does not define a mathematical threshold that guarantees zero false positives."
+      "reason": "SELF-RAG allows adjusting reflection token thresholds during inference to tune precision/recall, but does not define a mathematical threshold that guarantees zero false positives.",
+      "number": 179
     },
     {
       "id": "oos_060",
@@ -1924,7 +2103,8 @@
       "question": "How does SELF-RAG process multi-modal image inputs when deciding whether to trigger external document retrieval?",
       "paper_id": "2310.11511.pdf",
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "SELF-RAG is a text-only framework evaluated on text language models (Llama-2 architecture) and does not support multi-modal image inputs."
+      "reason": "SELF-RAG is a text-only framework evaluated on text language models (Llama-2 architecture) and does not support multi-modal image inputs.",
+      "number": 180
     },
     {
       "id": "oos_061",
@@ -1933,7 +2113,8 @@
       "question": "What is the mathematical definition of Direct Preference Optimization (DPO) loss and how does it eliminate the explicit reward model in RLHF?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "DPO (Rafailov et al., 2023) is a major LLM preference tuning method, but none of the 12 papers cover DPO formulation."
+      "reason": "DPO (Rafailov et al., 2023) is a major LLM preference tuning method, but none of the 12 papers cover DPO formulation.",
+      "number": 181
     },
     {
       "id": "oos_062",
@@ -1942,7 +2123,8 @@
       "question": "How does FlashAttention utilize GPU SRAM tiling to minimize DRAM read/write IO complexity from $O(N^2)$ to $O(N)$?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "FlashAttention (Dao et al., 2022) is an efficient attention algorithm not covered in the provided 12 papers."
+      "reason": "FlashAttention (Dao et al., 2022) is an efficient attention algorithm not covered in the provided 12 papers.",
+      "number": 182
     },
     {
       "id": "oos_063",
@@ -1951,7 +2133,8 @@
       "question": "What is the mathematical derivation of Low-Rank Adaptation (LoRA) weight update matrix $\\Delta W = B \\cdot A$ and how is rank $r$ chosen?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "LoRA (Hu et al., 2021) parameter-efficient fine-tuning is not detailed or evaluated in the provided paper corpus."
+      "reason": "LoRA (Hu et al., 2021) parameter-efficient fine-tuning is not detailed or evaluated in the provided paper corpus.",
+      "number": 183
     },
     {
       "id": "oos_064",
@@ -1960,7 +2143,8 @@
       "question": "How does Speculative Decoding use a smaller draft model alongside a target LLM to accelerate token generation without changing output distribution?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Speculative Decoding (Leviathan et al., 2023) is an inference acceleration technique absent from the 12 corpus papers."
+      "reason": "Speculative Decoding (Leviathan et al., 2023) is an inference acceleration technique absent from the 12 corpus papers.",
+      "number": 184
     },
     {
       "id": "oos_065",
@@ -1969,7 +2153,8 @@
       "question": "What is the formula for Rotary Position Embedding (RoPE) and how does it encode relative positional information via complex rotation matrices?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "RoPE (Su et al., 2021) is a key positional encoding method in modern LLMs (like Llama/PaLM), but its mathematical formulation is not present in the 12 papers."
+      "reason": "RoPE (Su et al., 2021) is a key positional encoding method in modern LLMs (like Llama/PaLM), but its mathematical formulation is not present in the 12 papers.",
+      "number": 185
     },
     {
       "id": "oos_066",
@@ -1978,7 +2163,8 @@
       "question": "How does PagedAttention in vLLM mitigate GPU memory fragmentation by managing Key-Value cache in non-contiguous physical memory blocks?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "PagedAttention and vLLM architecture (Kwon et al., 2023) represent LLM serving systems outside the scope of the 12 papers."
+      "reason": "PagedAttention and vLLM architecture (Kwon et al., 2023) represent LLM serving systems outside the scope of the 12 papers.",
+      "number": 186
     },
     {
       "id": "oos_067",
@@ -1987,7 +2173,8 @@
       "question": "What is the mechanism of Grouped-Query Attention (GQA) and how does it bridge the speed-quality trade-off between MHA and MQA?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "GQA (Ainslie et al., 2023) is an attention variant introduced after most of the corpus papers and is not covered in them."
+      "reason": "GQA (Ainslie et al., 2023) is an attention variant introduced after most of the corpus papers and is not covered in them.",
+      "number": 187
     },
     {
       "id": "oos_068",
@@ -1996,7 +2183,8 @@
       "question": "How does GraphRAG build hierarchical community summaries from knowledge graphs to answer global corpus-level queries?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "GraphRAG (Edge et al., 2024) combines graph structures with RAG, a topic not present in the 12 provided research papers."
+      "reason": "GraphRAG (Edge et al., 2024) combines graph structures with RAG, a topic not present in the 12 provided research papers.",
+      "number": 188
     },
     {
       "id": "oos_069",
@@ -2005,7 +2193,8 @@
       "question": "What are the key differences between BM25 parameter settings ($k_1, b$) and TF-IDF term weighting in traditional information retrieval?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "While BM25 is mentioned as a baseline in some papers, none of the 12 papers provide the mathematical derivation or parameter tuning theory for BM25/TF-IDF."
+      "reason": "While BM25 is mentioned as a baseline in some papers, none of the 12 papers provide the mathematical derivation or parameter tuning theory for BM25/TF-IDF.",
+      "number": 189
     },
     {
       "id": "oos_070",
@@ -2014,7 +2203,8 @@
       "question": "How does the ColBERT late-interaction architecture compute MaxSim operator scores across token embeddings?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "ColBERT (Khattab & Zaharia, 2020) multi-vector retrieval is an important retrieval approach not included in the 12 corpus papers."
+      "reason": "ColBERT (Khattab & Zaharia, 2020) multi-vector retrieval is an important retrieval approach not included in the 12 corpus papers.",
+      "number": 190
     },
     {
       "id": "oos_071",
@@ -2023,7 +2213,8 @@
       "question": "What is the mathematical formulation of the DPO vs KTO (Kahneman-Tversky Optimization) loss functions in alignment?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "KTO optimization is a preference alignment method outside the scope of the 12 research papers."
+      "reason": "KTO optimization is a preference alignment method outside the scope of the 12 research papers.",
+      "number": 191
     },
     {
       "id": "oos_072",
@@ -2032,7 +2223,8 @@
       "question": "How does Quantized Low-Rank Adaptation (QLoRA) use 4-bit NormalFloat (NF4) and Double Quantization to reduce memory usage during fine-tuning?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "QLoRA (Dettmers et al., 2023) is an efficient fine-tuning methodology not described in the 12 papers."
+      "reason": "QLoRA (Dettmers et al., 2023) is an efficient fine-tuning methodology not described in the 12 papers.",
+      "number": 192
     },
     {
       "id": "oos_073",
@@ -2041,7 +2233,8 @@
       "question": "What is the loss function formulation for Matryoshka Representation Learning (MRL) allowing nested vector truncations?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "MRL (Kusupati et al., 2022) for adaptive embedding dimensions is not covered in the 12 papers."
+      "reason": "MRL (Kusupati et al., 2022) for adaptive embedding dimensions is not covered in the 12 papers.",
+      "number": 193
     },
     {
       "id": "oos_074",
@@ -2050,7 +2243,8 @@
       "question": "How do Sparse Mixture-of-Experts (SMoE) routers choose top-k experts per token using noisy top-k gating mechanisms?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "MoE architecture and routing mechanisms (Shazeer et al., 2017 / Mixtral) are not detailed in the provided papers."
+      "reason": "MoE architecture and routing mechanisms (Shazeer et al., 2017 / Mixtral) are not detailed in the provided papers.",
+      "number": 194
     },
     {
       "id": "oos_075",
@@ -2059,7 +2253,8 @@
       "question": "What is the architectural formulation of Vision-Language Models like CLIP when aligning image patch embeddings with text tokens?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "Multimodal vision-language models like CLIP (Radford et al., 2021) are outside the purely textual scope of the 12 papers."
+      "reason": "Multimodal vision-language models like CLIP (Radford et al., 2021) are outside the purely textual scope of the 12 papers.",
+      "number": 195
     },
     {
       "id": "oos_076",
@@ -2068,7 +2263,8 @@
       "question": "What is the exact mathematical derivation of the Black-Scholes partial differential equation for European option pricing?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "This question pertains to quantitative finance and option pricing theory, completely unrelated to NLP, RAG, or AI research."
+      "reason": "This question pertains to quantitative finance and option pricing theory, completely unrelated to NLP, RAG, or AI research.",
+      "number": 196
     },
     {
       "id": "oos_077",
@@ -2077,7 +2273,8 @@
       "question": "What are the biochemical steps involved in CRISPR-Cas9 single-guide RNA (sgRNA) solid-phase phosphoramidite synthesis?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "This question covers molecular biology and biochemical synthesis protocols, completely unrelated to language models or RAG."
+      "reason": "This question covers molecular biology and biochemical synthesis protocols, completely unrelated to language models or RAG.",
+      "number": 197
     },
     {
       "id": "oos_078",
@@ -2086,7 +2283,8 @@
       "question": "How does the Navier-Stokes turbulence closure problem get resolved using Large Eddy Simulation (LES) in computational fluid dynamics?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "This question covers fluid dynamics and mechanical engineering computational physics, outside the domain of AI/NLP."
+      "reason": "This question covers fluid dynamics and mechanical engineering computational physics, outside the domain of AI/NLP.",
+      "number": 198
     },
     {
       "id": "oos_079",
@@ -2095,7 +2293,8 @@
       "question": "What is the quantum state transformation matrix implemented by Shor's algorithm for modular exponentiation on fault-tolerant qubits?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "This question pertains to quantum computing algorithms, completely outside the scope of natural language processing."
+      "reason": "This question pertains to quantum computing algorithms, completely outside the scope of natural language processing.",
+      "number": 199
     },
     {
       "id": "oos_080",
@@ -2104,7 +2303,8 @@
       "question": "What are the core structural design formulas in ASCE 7-22 for calculating seismic response modification coefficients ($R$) in reinforced concrete walls?",
       "paper_id": null,
       "expected_answer": "Not supported by the provided corpus.",
-      "reason": "This question covers structural engineering seismic design codes, completely unrelated to AI or language models."
+      "reason": "This question covers structural engineering seismic design codes, completely unrelated to AI or language models.",
+      "number": 200
     }
   ]
 }
