@@ -68,6 +68,55 @@ rather than asserted.
 - **BM25 here is unscoped**: it searches all 12 papers. A real system would
   scope to the paper and use citation-frequency weighting over the corpus.
 
+## Ablation: is hybrid actually needed?
+
+No. **BM25 alone nearly does it**, and that is the more interesting result.
+
+| Configuration | Page recall@4 | Chunks |
+| --- | --- | --- |
+| Dense @4 | 7/12 | 4 |
+| **Dense @8** | **7/12** | 8 |
+| BM25 @2 | 8/12 | 2 |
+| BM25 @8 | 8/12 | 8 |
+| BM25 @12 | 9/12 | 12 |
+| **Dense @4 + BM25 @2** | **10/12** | **6** |
+
+Three things fall out:
+
+1. **More dense context buys nothing.** Dense@4 and dense@8 are both 7/12 — the
+   four extra chunks recover zero pages. So the union's gain is not "more
+   context", it is the second retriever. That was the control I said was
+   missing; it was already in the data.
+2. **BM25 beats dense at equal budget** (8/12 vs 7/12 at k=8), and reaches the
+   same 8/12 with just **two** chunks. On a small corpus of short factual
+   queries, that is the expected result, and this corpus shows it.
+3. **The cheapest configuration that reaches 10/12 is dense@4 + BM25@2 — six
+   chunks total**, not the eight I reported first.
+
+### A correction to the first version of this page
+
+`build_chunks()` credited a chunk with **every** page it overlapped, so a chunk
+grazing a page boundary by one line counted as covering that page. Dense
+metadata reports one page per chunk, so that asymmetry flattered BM25.
+
+Rescored using the **dominant page** (the page holding most of the chunk), the
+union is unchanged at 10/12, and BM25@12 drops from 10/12 to 9/12. The
+conclusion survives, but the method was wrong and the numbers above use the
+corrected attribution.
+
+## So what is the honest claim?
+
+Not "hybrid retrieval is necessary". Instead:
+
+> "On this corpus the dense retriever found the right paper but plateaued at 7
+> of 12 pages regardless of k. A BM25 index alone matched it at two chunks.
+> Combining them reached 10 of 12 by covering each other's failures — dense
+> carried the numeric pages, BM25 carried the prose ones. The dense half is
+> doing less work than the architecture implies."
+
+That is a stronger claim than "hybrid is better", because it says *where* the
+value comes from and admits the embeddings are the weaker half.
+
 ## What it would take to ship
 
 `retrieve.py` currently does dense search with optional neighbour expansion. A
